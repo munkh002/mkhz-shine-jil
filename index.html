@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<!-- МХЗ • Шинэ Жилийн Дурсамжийн Галактик -->
+<!-- Project: mkhz-shine-jil -->
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎄 МХЗ • Шинэ Жилийн Дурсамжийн Галактик — VIP LED Stage ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Official МХЗ 'Manrope' + Gala Serif 'Cormorant Garamond' + Handwritten Cyrillic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- QRious (Canvas QR Generator) & Canvas Confetti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        hand: ['Caveat', 'cursive'],
+                        brush: ['Marck Script', 'cursive'],
+                    },
+                    colors: {
+                        mhz: {
+                            blue: '#17479e',      /* Official Yale Blue */
+                            green: '#0db14b',     /* Official Pantone Green */
+                            orange: '#f58220',    /* Official Princeton Orange */
+                            fandango: '#a3238e',  /* Official Fandango Purple */
+                            red: '#e31f26',       /* Official Alizarin Red */
+                            sky: '#2b93d1',       /* Official Summer Sky */
+                            gold: '#fbbf24'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            background-color: #03091c;
+            background-image:
+                radial-gradient(ellipse at 50% 50%, rgba(23, 71, 158, 0.45) 0%, rgba(11, 33, 84, 0.28) 38%, transparent 74%),
+                radial-gradient(circle at 10% 14%, rgba(227, 31, 38, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 90% 15%, rgba(13, 177, 75, 0.22) 0%, transparent 44%),
+                radial-gradient(circle at 85% 86%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 14% 88%, rgba(163, 35, 142, 0.22) 0%, transparent 48%),
+                linear-gradient(160deg, #020614 0%, #091d4a 48%, #040d24 100%);
+            color: #fffdf9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Official МХЗ Brand Support Pattern Watermark (3.6% opacity) */
+        .mhz-pattern-watermark {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.036;
+            background-image: url("data:image/svg+xml,%3Csvg width='168' height='168' viewBox='0 0 168 168' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M24 36 A22 22 0 0 0 68 36'/%3E%3Ccircle cx='46' cy='22' r='6' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M102 58 C102 32 140 32 140 58'/%3E%3Ccircle cx='121' cy='66' r='6' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M28 122 L48 102 L68 122'/%3E%3Ccircle cx='48' cy='88' r='6' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M100 108 A24 24 0 1 0 142 124'/%3E%3Ccircle cx='120' cy='110' r='6' fill='%23ffffff' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 184px 184px;
+        }
+
+        /* Animated Aurora Stage Glow */
+        @keyframes auroraPulse {
+            0%, 100% { opacity: 0.55; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.85; transform: scale(1.08) rotate(2deg); }
+        }
+        .aurora-bloom {
+            position: fixed;
+            inset: -12%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 28% 32%, rgba(251, 191, 36, 0.11), transparent 38%),
+                radial-gradient(circle at 74% 66%, rgba(43, 147, 209, 0.14), transparent 42%),
+                radial-gradient(circle at 50% 18%, rgba(227, 31, 38, 0.11), transparent 36%);
+            animation: auroraPulse 11s ease-in-out infinite;
+        }
+
+        /* Brand Spectrum & Holiday Ribbons */
+        .mhz-brand-bar {
+            background: linear-gradient(90deg, #0db14b 0%, #f58220 20%, #17479e 42%, #a3238e 64%, #e31f26 82%, #2b93d1 100%);
+        }
+        .gala-gold-shimmer {
+            background: linear-gradient(120deg, #fffbeb 0%, #fde68a 26%, #fbbf24 52%, #f58220 78%, #fef08a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 14px rgba(251, 191, 36, 0.35));
+        }
+
+        /* Official White Clear-Space Logo Pill (Strict Brandbook Page 4 & 6 Compliance) */
+        .mhz-logo-pill {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Luxury Frosted Stage Glass */
+        .gala-glass {
+            background: linear-gradient(145deg, rgba(10, 27, 68, 0.86) 0%, rgba(5, 14, 38, 0.91) 62%, rgba(36, 9, 30, 0.85) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            box-shadow: 0 18px 48px -10px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        /* Top 3D Glowing Christmas Garland & Corner Hanging Ornaments */
+        .fairy-strand {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            z-index: 46;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 10px;
+        }
+        .fairy-wire {
+            position: absolute;
+            top: -7px;
+            left: 0;
+            right: 0;
+            height: 17px;
+            border-bottom: 1.5px solid rgba(253, 224, 71, 0.32);
+            border-radius: 50%;
+        }
+        .fairy-bulb {
+            width: 10px;
+            height: 16px;
+            margin-top: 5px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            position: relative;
+            transform-origin: top center;
+            animation: bulbTwinkle 2.2s ease-in-out infinite alternate;
+        }
+        .fairy-bulb::before {
+            content: '';
+            position: absolute;
+            top: -3.5px;
+            left: 2.5px;
+            width: 5px;
+            height: 3.5px;
+            background: #b45309;
+            border-radius: 1px;
+        }
+        .bulb-gold { background: #fde047; box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.95), 0 0 28px 8px rgba(245, 130, 32, 0.5); animation-delay: 0.1s; }
+        .bulb-red { background: #ef4444; box-shadow: 0 0 13px 3px rgba(227, 31, 38, 0.95), 0 0 25px 6px rgba(227, 31, 38, 0.45); animation-delay: 0.55s; }
+        .bulb-green { background: #10b981; box-shadow: 0 0 13px 3px rgba(13, 177, 75, 0.95), 0 0 25px 6px rgba(13, 177, 75, 0.45); animation-delay: 1.05s; }
+        .bulb-sky { background: #38bdf8; box-shadow: 0 0 13px 3px rgba(43, 147, 209, 0.95), 0 0 25px 6px rgba(43, 147, 209, 0.45); animation-delay: 1.5s; }
+        .bulb-purple { background: #e879f9; box-shadow: 0 0 13px 3px rgba(163, 35, 142, 0.92), 0 0 24px 6px rgba(163, 35, 142, 0.45); animation-delay: 1.95s; }
+
+        @keyframes bulbTwinkle {
+            0% { opacity: 0.48; transform: rotate(-4deg) scale(0.92); }
+            100% { opacity: 1; transform: rotate(4deg) scale(1.12); }
+        }
+
+        @keyframes ornamentSway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        .hanging-ornament {
+            transform-origin: top center;
+            animation: ornamentSway 4.8s ease-in-out infinite;
+        }
+
+        /* ===================================================================== */
+        /* 7 LUXURY FRAME STYLES / FINISHES (`frameStyle`)                       */
+        /* ===================================================================== */
+        .fstyle-gold {
+            background: linear-gradient(145deg, #fef08a 0%, #f59e0b 32%, #fffbeb 52%, #d97706 78%, #78350f 100%);
+            border: 2.5px solid #fffbeb;
+            color: #451a03;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 26px rgba(251, 191, 36, 0.34), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+        .fstyle-crimson {
+            background: linear-gradient(155deg, #ef4444 0%, #b91c1c 48%, #63080c 100%);
+            border: 2.5px solid #fde047;
+            color: #fffdf7;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(227, 31, 38, 0.34), inset 0 0 0 2px rgba(254, 240, 138, 0.28);
+        }
+        .fstyle-emerald {
+            background: linear-gradient(155deg, #10b981 0%, #065f46 52%, #032e21 100%);
+            border: 2.5px solid #fde047;
+            color: #fffdf7;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(13, 177, 75, 0.3), inset 0 0 0 2px rgba(254, 240, 138, 0.25);
+        }
+        .fstyle-sapphire {
+            background: linear-gradient(155deg, #2b93d1 0%, #17479e 50%, #091e4a 100%);
+            border: 2.5px solid #bae6fd;
+            color: #fffdf9;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 26px rgba(43, 147, 209, 0.36), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+        .fstyle-pearl {
+            background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #fef3c7 100%);
+            border: 2.5px solid #fbbf24;
+            color: #17479e;
+            box-shadow: 0 18px 38px rgba(2, 8, 24, 0.78), 0 0 22px rgba(255, 255, 255, 0.22);
+        }
+        .fstyle-candy {
+            background: repeating-linear-gradient(
+                -45deg,
+                #e31f26 0px,
+                #e31f26 11px,
+                #ffffff 11px,
+                #ffffff 21px,
+                #fbbf24 21px,
+                #fbbf24 26px,
+                #ffffff 26px,
+                #ffffff 36px
+            );
+            border: 2.5px solid #ffffff;
+            color: #7f1d1d;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 22px rgba(227, 31, 38, 0.35);
+        }
+        .fstyle-candy .candy-caption-plate {
+            background: rgba(255, 253, 248, 0.94);
+            border-radius: 9px;
+            padding: 4px 7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .fstyle-prism {
+            background: linear-gradient(135deg, #0db14b 0%, #f58220 22%, #e31f26 44%, #a3238e 66%, #17479e 84%, #2b93d1 100%);
+            border: 2.5px solid #fef08a;
+            color: #ffffff;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 26px rgba(163, 35, 142, 0.36);
+        }
+        .fstyle-prism .candy-caption-plate {
+            background: rgba(7, 19, 48, 0.76);
+            backdrop-filter: blur(6px);
+            border-radius: 9px;
+            padding: 4px 7px;
+        }
+
+        /* ===================================================================== */
+        /* 6 DISTINCT FRAME SHAPES (`shape`)                                     */
+        /* ===================================================================== */
+        .gala-frame-card {
+            position: relative;
+            transition: box-shadow 0.28s ease;
+        }
+        .gala-frame-card .photo-window {
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.38);
+        }
+        /* Subtle Luxury Gloss Sheen Across Photos */
+        .gala-frame-card .photo-window::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.03) 34%, transparent 52%);
+            pointer-events: none;
+        }
+
+        /* 1. POLAROID (Classic Instant Mat + Golden Holiday Tape) */
+        .fshape-polaroid {
+            width: 204px;
+            padding: 11px 11px 15px 11px;
+            border-radius: 15px;
+        }
+        .fshape-polaroid .photo-window {
+            width: 100%;
+            height: 162px;
+            border-radius: 9px;
+        }
+        .polaroid-gold-tape {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 72px;
+            height: 16px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, rgba(253,224,71,0.95), rgba(245,158,11,0.92), rgba(254,240,138,0.95));
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+            z-index: 8;
+        }
+
+        /* 2. BAUBLE (Circular Christmas Ornament + Metallic Gold Cap & Ring) */
+        .fshape-bauble {
+            width: 192px;
+            height: 192px;
+            padding: 10px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fshape-bauble .photo-window {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+        }
+        .bauble-crown {
+            position: absolute;
+            top: -17px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 15px;
+            background: linear-gradient(90deg, #b45309, #fef08a, #f59e0b, #fde047, #b45309);
+            border-radius: 5px 5px 2px 2px;
+            border: 1px solid #fffbeb;
+            z-index: 8;
+            box-shadow: 0 -2px 12px rgba(251, 191, 36, 0.65);
+        }
+        .bauble-crown::before {
+            content: '';
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            border: 2.5px solid #fde047;
+            border-radius: 9999px;
+        }
+
+        /* 3. ARCH (Royal Cathedral / Snowglobe Arch Dome with Golden Inner Rim) */
+        .fshape-arch {
+            width: 186px;
+            padding: 11px 11px 14px 11px;
+            border-radius: 98px 98px 18px 18px;
+        }
+        .fshape-arch .photo-window {
+            width: 100%;
+            height: 186px;
+            border-radius: 88px 88px 11px 11px;
+            border: 1.5px solid rgba(254, 240, 138, 0.7);
+        }
+
+        /* 4. WIDE (16:10 Cinema Postcard Frame) */
+        .fshape-wide {
+            width: 252px;
+            padding: 10px 10px 12px 10px;
+            border-radius: 17px;
+            outline: 1.5px dashed rgba(255, 255, 255, 0.55);
+            outline-offset: -5px;
+        }
+        .fshape-wide .photo-window {
+            width: 100%;
+            height: 146px;
+            border-radius: 11px;
+        }
+
+        /* 5. PORTRAIT (3:4 Vertical Gallery Frame) */
+        .fshape-portrait {
+            width: 174px;
+            padding: 10px 10px 13px 10px;
+            border-radius: 19px;
+        }
+        .fshape-portrait .photo-window {
+            width: 100%;
+            height: 208px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        }
+
+        /* 6. STAMP (Festive Perforated Postage Stamp + Gold Postmark Seal) */
+        .fshape-stamp {
+            width: 184px;
+            padding: 13px 13px 14px 13px;
+            border-radius: 10px;
+            outline: 3.5px dotted rgba(255, 255, 255, 0.85);
+            outline-offset: -5px;
+        }
+        .fshape-stamp .photo-window {
+            width: 100%;
+            height: 152px;
+            border-radius: 7px;
+        }
+        .stamp-postmark {
+            position: absolute;
+            bottom: 42px;
+            right: 8px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1.5px dashed rgba(254, 240, 138, 0.9);
+            background: rgba(15, 23, 42, 0.68);
+            color: #fde047;
+            font-size: 8.5px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            transform: rotate(-10deg);
+            z-index: 9;
+            pointer-events: none;
+        }
+
+        /* ===================================================================== */
+        /* STAGE NODES, LIVE HOVER RESIZE TOOLBAR & CORNER DRAG HANDLE           */
+        /* ===================================================================== */
+        .stage-photo-node {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            will-change: transform;
+            user-select: none;
+            cursor: pointer;
+        }
+        .stage-photo-node.is-freeform {
+            cursor: grab;
+        }
+        .stage-photo-node.is-freeform:active {
+            cursor: grabbing;
+        }
+        .stage-photo-node:hover,
+        .stage-photo-node.is-interacting {
+            z-index: 60 !important;
+        }
+        .stage-photo-node:hover .gala-frame-card,
+        .stage-photo-node.is-interacting .gala-frame-card {
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92), 0 0 38px rgba(251, 191, 36, 0.78);
+        }
+
+        /* Floating Mini Resize & Customize Toolbar on Every Card */
+        .node-resize-hud {
+            position: absolute;
+            top: -42px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 30;
+            white-space: nowrap;
+        }
+        /* Invisible hover bridge so moving mouse from card up to HUD doesn't lose hover */
+        .node-resize-hud::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -14px;
+            height: 16px;
+        }
+        .stage-photo-node:hover .node-resize-hud,
+        .stage-photo-node.is-interacting .node-resize-hud {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Bottom-Right Corner Drag-to-Resize Handle (`↘`) */
+        .corner-resize-handle {
+            position: absolute;
+            bottom: -9px;
+            right: -9px;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #fde047, #f58220);
+            color: #091d4a;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+            cursor: nwse-resize;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 32;
+        }
+        .stage-photo-node:hover .corner-resize-handle,
+        .stage-photo-node.is-interacting .corner-resize-handle {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .corner-resize-handle:hover {
+            transform: scale(1.16) !important;
+        }
+
+        /* Glowing Letter Envelope Badge (`💌`) */
+        @keyframes envelopePulse {
+            0%, 100% { transform: scale(1) rotate(-5deg); box-shadow: 0 0 12px rgba(245, 130, 32, 0.85); }
+            50% { transform: scale(1.13) rotate(4deg); box-shadow: 0 0 22px rgba(253, 224, 71, 1); }
+        }
+        .letter-glow-badge {
+            animation: envelopePulse 2.3s ease-in-out infinite;
+        }
+
+        /* Central Gala Emblem Float */
+        @keyframes emblemFloat {
+            0%, 100% { transform: translate(-50%, -50%) scale(var(--emblem-scale, 1)); }
+            50% { transform: translate(-50%, -51.4%) scale(calc(var(--emblem-scale, 1) * 1.018)); }
+        }
+        .center-gala-emblem {
+            --emblem-scale: 1;
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(var(--emblem-scale, 1));
+            animation: emblemFloat 5.6s ease-in-out infinite;
+            z-index: 32;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        /* Decorative Elliptical Orbit Rings */
+        .orbit-guide-ring {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px dashed rgba(251, 191, 36, 0.13);
+            pointer-events: none;
+        }
+
+        /* Holiday Parchment Stationery */
+        .parchment-stationery {
+            background-color: #fffcf5;
+            background-image: linear-gradient(rgba(23, 71, 158, 0.07) 1px, transparent 1px);
+            background-size: 100% 32px;
+            color: #0f2963;
+            box-shadow: inset 0 0 38px rgba(245, 130, 32, 0.15), 0 22px 55px rgba(0,0,0,0.7);
+        }
+
+        /* Luxury Action Buttons */
+        .gala-btn-crimson {
+            background: linear-gradient(135deg, #e31f26 0%, #c81920 48%, #f58220 100%);
+            color: #ffffff;
+            border: 1.5px solid #fde047;
+            font-weight: 800;
+            box-shadow: 0 8px 25px rgba(227, 31, 38, 0.45);
+            transition: all 0.2s ease;
+        }
+        .gala-btn-crimson:hover {
+            filter: brightness(1.09);
+            transform: translateY(-1px);
+        }
+        .gala-btn-sapphire {
+            background: linear-gradient(135deg, #2b93d1 0%, #17479e 58%, #0e2d6b 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.72);
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(23, 71, 158, 0.5);
+            transition: all 0.2s ease;
+        }
+        .gala-btn-sapphire:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Range Slider Custom Gold Styling */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+            outline: none;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef08a, #f58220);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+        }
+
+        /* Cinema Spotlight Slide Transition */
+        @keyframes cinemaReveal {
+            0% { opacity: 0; transform: scale(0.91) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .cinema-slide-enter {
+            animation: cinemaReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* New Arrival Center Pop */
+        @keyframes arrivalPop {
+            0% { opacity: 0; transform: scale(0.72) translateY(30px) rotate(-3deg); }
+            16% { opacity: 1; transform: scale(1.03) translateY(0) rotate(0deg); }
+            25% { transform: scale(1); }
+            86% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.88) translateY(-20px); }
+        }
+        .arrival-spotlight-anim {
+            animation: arrivalPop 4.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-blue-950">
+
+    <!-- Subtle Official МХЗ Brandbook Watermark & Animated Winter Gala Aurora -->
+    <div class="mhz-pattern-watermark" aria-hidden="true"></div>
+    <div class="aurora-bloom" aria-hidden="true"></div>
+
+    <!-- Reusable Official 6-Color МХЗ Vector Mark (Strict Brandbook Geometry, Pure Solid Colors, Zero Shadow) -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <symbol id="mhz-official-mark" viewBox="0 0 176 66">
+                <!-- М: Left Green Slanted Stroke with Curved Top-Right Cap (#0db14b) -->
+                <path d="M 11 57 L 28 19 C 31 12 36 10 46 10" fill="none" stroke="#0db14b" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- М: Right Princeton Orange Slanted Arch + Vertical Stem (#f58220) -->
+                <path d="M 39 57 L 56 19 C 59 12 64 10 70 10 L 70 57" fill="none" stroke="#f58220" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Х: Top Yale Blue V-Chevron (#17479e) -->
+                <path d="M 89 11 L 106 27 Q 109 30 112 27 L 129 11" fill="none" stroke="#17479e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Х: Bottom Fandango Inverted Chevron (#a3238e) -->
+                <path d="M 89 55 L 106 39 Q 109 36 112 39 L 129 55" fill="none" stroke="#a3238e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- З: Top Alizarin Red Horizontal-to-Curved Cap (#e31f26) -->
+                <path d="M 143 11 L 157 11 C 163 11 167 14 169 19" fill="none" stroke="#e31f26" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- З: Bottom Summer Sky Open C-Loop (#2b93d1) -->
+                <path d="M 154 29 C 165 29 170 36 170 43 C 170 52 163 57 153 57 C 144 57 139 51 139 44" fill="none" stroke="#2b93d1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- 60fps Snowfall & Golden Champagne Bokeh Stardust Canvas -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+
+    <!-- Top Animated 3D Glowing Christmas Fairy-Light Garland -->
+    <div class="fairy-strand" aria-hidden="true">
+        <div class="fairy-wire"></div>
+        <span class="fairy-bulb bulb-gold"></span>
+        <span class="fairy-bulb bulb-red"></span>
+        <span class="fairy-bulb bulb-green"></span>
+        <span class="fairy-bulb bulb-sky"></span>
+        <span class="fairy-bulb bulb-gold"></span>
+        <span class="fairy-bulb bulb-purple"></span>
+        <span class="fairy-bulb bulb-red"></span>
+        <span class="fairy-bulb bulb-green"></span>
+        <span class="fairy-bulb bulb-gold"></span>
+        <span class="fairy-bulb bulb-sky"></span>
+        <span class="fairy-bulb bulb-red hidden sm:inline-block"></span>
+        <span class="fairy-bulb bulb-gold hidden sm:inline-block"></span>
+        <span class="fairy-bulb bulb-green hidden sm:inline-block"></span>
+        <span class="fairy-bulb bulb-purple hidden sm:inline-block"></span>
+        <span class="fairy-bulb bulb-sky hidden md:inline-block"></span>
+        <span class="fairy-bulb bulb-gold hidden md:inline-block"></span>
+        <span class="fairy-bulb bulb-red hidden md:inline-block"></span>
+        <span class="fairy-bulb bulb-green hidden md:inline-block"></span>
+        <span class="fairy-bulb bulb-gold hidden lg:inline-block"></span>
+        <span class="fairy-bulb bulb-sky hidden lg:inline-block"></span>
+        <span class="fairy-bulb bulb-red hidden lg:inline-block"></span>
+        <span class="fairy-bulb bulb-gold hidden lg:inline-block"></span>
+    </div>
+
+    <!-- Delicate Hanging Golden Ornaments in Upper Corners (Desktop/LED) -->
+    <div class="hidden xl:block fixed top-0 left-6 z-[35] pointer-events-none hanging-ornament" aria-hidden="true">
+        <div class="w-[1.5px] h-16 bg-gradient-to-b from-amber-200/70 to-amber-400 mx-auto"></div>
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-700 border border-white/80 shadow-[0_0_20px_rgba(251,191,36,0.7)] flex items-center justify-center text-sm">❄️</div>
+    </div>
+    <div class="hidden xl:block fixed top-0 right-8 z-[35] pointer-events-none hanging-ornament" style="animation-delay:1.4s" aria-hidden="true">
+        <div class="w-[1.5px] h-20 bg-gradient-to-b from-amber-200/70 to-amber-400 mx-auto"></div>
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-400 via-[#e31f26] to-red-950 border border-amber-200 shadow-[0_0_22px_rgba(227,31,38,0.75)] flex items-center justify-center text-base">⭐</div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastStack" class="fixed top-20 right-4 z-[115] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- =================================================================== -->
+    <!-- 1. BIG LED SCREEN VIEW (`wall`) — 3 MODES + LIVE RESIZE STUDIO      -->
+    <!-- =================================================================== -->
+    <div id="bigScreenView" class="relative z-10 w-screen h-screen overflow-hidden select-none">
+
+        <!-- TOP STAGE CONTROL DOCK (Collapsible for Pure Broadcast LED Output) -->
+        <header id="stageTopHeader" class="fixed top-4 left-3 right-3 sm:left-6 sm:right-6 z-50 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none transition-all duration-300">
+
+            <!-- Left Brand Crest & Live Counter -->
+            <div class="gala-glass rounded-2xl px-3 py-2 flex items-center gap-3 pointer-events-auto">
+                <div class="mhz-logo-pill px-2.5 py-1.5 gap-2 shrink-0">
+                    <svg class="h-6 w-auto block" viewBox="0 0 176 66" aria-label="МХЗ Лого">
+                        <use href="#mhz-official-mark"></use>
+                    </svg>
+                    <div class="text-[#17479e] font-extrabold text-[7.5px] leading-[1.08] uppercase text-left border-l border-[#17479e]/20 pl-1.5">
+                        МОНГОЛЫН<br>ХҮҮХДИЙН<br>ЗӨВЛӨЛ
+                    </div>
+                </div>
+                <div class="min-w-0 pr-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-serif text-sm sm:text-base font-bold tracking-wide gala-gold-shimmer truncate">
+                            Шинэ Жилийн Дурсамжийн Галактик
+                        </span>
+                        <span class="text-xs">✨</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px] text-amber-200/95 font-bold">
+                        <span class="w-2 h-2 rounded-full bg-[#0db14b] animate-ping shrink-0"></span>
+                        <span id="headerLiveStats">14 хүүхэд • 10 захиа</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center/Right Broadcast Stage Switcher & Global Photo Size Slider -->
+            <div id="stageControlBar" class="gala-glass rounded-2xl px-2.5 py-2 flex flex-wrap items-center justify-end gap-2 pointer-events-auto text-xs">
+
+                <!-- 3 Stage Modes Switcher -->
+                <div class="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 gap-1">
+                    <button data-stage-mode="galaxy" class="stage-mode-btn px-2.5 py-1.5 rounded-lg font-extrabold bg-gradient-to-r from-[#17479e] to-[#2b93d1] text-white border border-amber-300/60 shadow flex items-center gap-1.5 transition">
+                        <span>🪐</span><span class="hidden md:inline">Галактик</span>
+                    </button>
+                    <button data-stage-mode="freeform" class="stage-mode-btn px-2.5 py-1.5 rounded-lg font-bold text-sky-100/80 hover:text-white flex items-center gap-1.5 transition" title="Зургуудыг хүссэн газраа чирч байрлуулах & томруулах">
+                        <span>🎨</span><span class="hidden md:inline">Чөлөөт Самбар</span>
+                    </button>
+                    <button data-stage-mode="cinema" class="stage-mode-btn px-2.5 py-1.5 rounded-lg font-bold text-sky-100/80 hover:text-white flex items-center gap-1.5 transition" title="Тайзны бүтэн дэлгэцийн 3D Слайд Шоу">
+                        <span>🎬</span><span class="hidden md:inline">Тайзны Слайд</span>
+                    </button>
+                </div>
+
+                <!-- GLOBAL PHOTO SIZE SLIDER (50% - 200%) -->
+                <div id="globalScaleControlWrap" class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1.5 rounded-xl border border-amber-300/30" title="Бүх зургийн хэмжээг томруулж / жижигрүүлэх">
+                    <span class="text-amber-300 text-[11px] hidden xl:inline font-bold">🔍 Хэмжээ:</span>
+                    <button id="btnGlobalZoomOut" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/25 text-amber-200 font-black flex items-center justify-center transition" title="Бүгдийг жижигрүүлэх">−</button>
+                    <input id="sliderGlobalScale" type="range" min="50" max="200" step="5" value="100" class="gold-slider w-20 sm:w-24">
+                    <button id="btnGlobalZoomIn" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/25 text-amber-200 font-black flex items-center justify-center transition" title="Бүгдийг томруулах">+</button>
+                    <button id="btnGlobalZoomReset" class="px-1.5 py-0.5 rounded bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 font-extrabold text-[10.5px] min-w-[40px] text-center transition" title="100% хэвийн хэмжээнд буцаах">100%</button>
+                </div>
+
+                <!-- Orbit Motion Controls (Visible in Galaxy Mode) -->
+                <div id="galaxyOnlyControls" class="flex items-center gap-1.5">
+                    <button id="btnPlayPauseOrbit" class="px-2.5 py-1.5 rounded-xl bg-[#0db14b]/25 hover:bg-[#0db14b]/40 border border-[#0db14b]/60 text-emerald-100 font-bold flex items-center gap-1.5 transition" title="Эргэлтийг түр зогсоох / үргэлжлүүлэх">
+                        <i id="orbitPlayIcon" class="fa-solid fa-pause text-[10px]"></i>
+                        <span id="orbitPlayText" class="hidden xl:inline">Зогсоох</span>
+                    </button>
+                    <button id="btnCycleSpeed" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 font-extrabold transition" title="Эргэлтийн хурд">
+                        <span id="speedCycleText">1x</span>
+                    </button>
+                </div>
+
+                <!-- Freeform Scatter Reset Button (Visible in Freeform Mode) -->
+                <button id="btnRescatterFreeform" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/60 text-amber-100 font-bold items-center gap-1.5 transition" title="Зургуудыг шинээр гоёмсог тараан байрлуулах">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span class="hidden sm:inline">Шинээр тараах</span>
+                </button>
+
+                <!-- Center Hub Shrink / Hide Toggle -->
+                <button id="btnToggleCenterHub" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sky-100 font-bold transition" title="Төвийн сүлдийг жижигрүүлэх / нуух (Зурганд илүү зай гаргах)">
+                    <span>👑 Сүлд</span>
+                </button>
+
+                <!-- Album & Organizer Settings Modal -->
+                <button id="btnOpenAlbumModal" class="px-2.5 py-1.5 rounded-xl bg-[#17479e]/70 hover:bg-[#17479e] border border-[#2b93d1]/50 text-white font-bold flex items-center gap-1.5 transition" title="Бүх зургийн цомог & Захирлын тохиргоо">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span class="hidden lg:inline">Цомог</span>
+                </button>
+
+                <!-- Fullscreen F11 Toggle -->
+                <button id="btnFullscreen" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 hidden sm:flex items-center justify-center transition" title="Бүтэн дэлгэц (LED Stage)">
+                    <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
+                </button>
+
+                <!-- Collapse Controls for Pure LED Output -->
+                <button id="btnCollapseHud" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 flex items-center justify-center transition" title="Цэсийг хураах (Цэвэр LED дэлгэц)">
+                    <i class="fa-solid fa-eye-slash text-xs"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Minimal Restore HUD Button when Collapsed -->
+        <button id="btnRestoreHud" class="hidden fixed top-4 right-4 z-50 gala-glass px-3 py-2 rounded-full text-xs font-extrabold text-amber-200 items-center gap-1.5 hover:scale-105 transition">
+            <i class="fa-solid fa-sliders"></i> <span>Цэс гаргах</span>
+        </button>
+
+        <!-- =============================================================== -->
+        <!-- STAGE CANVAS A: ORBIT GALAXY & FREEFORM COLLAGE STAGE           -->
+        <!-- =============================================================== -->
+        <div id="galaxyAndFreeformWrap" class="relative w-full h-full">
+            <!-- Elliptical Golden Orbit Guides (Shown in Galaxy mode) -->
+            <div id="orbitGuideRings">
+                <div class="orbit-guide-ring w-[38vw] h-[36vh]"></div>
+                <div class="orbit-guide-ring w-[62vw] h-[60vh]" style="border-color: rgba(43, 147, 209, 0.16);"></div>
+                <div class="orbit-guide-ring w-[86vw] h-[82vh]"></div>
+            </div>
+
+            <!-- JEWEL-LIKE CENTRAL GALA EMBLEM (Can be Normal -> Compact -> Hidden) -->
+            <div id="centerGalaEmblem" class="center-gala-emblem pointer-events-auto text-center">
+                <div id="centerEmblemCard" class="relative px-6 py-4 sm:px-8 sm:py-5 rounded-[2.4rem] gala-glass border-2 border-amber-300/85 shadow-[0_0_75px_rgba(23,71,158,0.72),0_0_110px_rgba(251,191,36,0.26)] flex flex-col items-center max-w-[88vw] transition-all duration-300">
+                    <!-- Golden Pine & Star Crown -->
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#061538] px-3.5 py-0.5 rounded-full border border-amber-300/80 shadow-lg">
+                        <span class="text-sm">🌲</span>
+                        <span class="text-lg sm:text-xl drop-shadow-[0_0_12px_rgba(251,191,36,1)]">🌟</span>
+                        <span class="text-sm">🌲</span>
+                    </div>
+
+                    <!-- Official White Clear-Space Logo Medallion -->
+                    <div class="mhz-logo-pill px-4 py-2 mt-1 mb-2 gap-2.5 border border-slate-100">
+                        <svg class="h-7 sm:h-8 w-auto block" viewBox="0 0 176 66" aria-label="МХЗ Албан ёсны лого">
+                            <use href="#mhz-official-mark"></use>
+                        </svg>
+                        <div class="text-[#17479e] font-extrabold text-[8.5px] sm:text-[9.5px] leading-[1.08] uppercase text-left border-l border-[#17479e]/20 pl-2">
+                            МОНГОЛЫН<br>ХҮҮХДИЙН<br>ЗӨВЛӨЛ
+                        </div>
+                    </div>
+
+                    <div id="centerEmblemDetails">
+                        <h2 class="font-serif text-base sm:text-xl font-bold tracking-[0.14em] gala-gold-shimmer uppercase">
+                            ШИНЭ ЖИЛИЙН ДУРСАМЖ • 2027
+                        </h2>
+
+                        <!-- Official Motto with Orange Brush-Script "Боломж" -->
+                        <div class="mt-0.5 flex items-baseline justify-center gap-1.5 flex-wrap">
+                            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-white/95">
+                                ТЭГШ ОРОЛЦОО • Хязгааргүй
+                            </span>
+                            <span class="font-brush text-xl sm:text-2xl text-[#fb923c] drop-shadow-[0_2px_8px_rgba(245,130,32,0.55)] leading-none">
+                                Боломж
+                            </span>
+                        </div>
+
+                        <div class="mhz-brand-bar h-1 w-40 sm:w-48 rounded-full mx-auto mt-2 opacity-95"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Floating Helper Pill (Bottom Center Hint for Host) -->
+            <div id="hostResizeHintPill" class="hidden md:flex fixed bottom-4 left-1/2 -translate-x-1/2 z-30 gala-glass px-4 py-1.5 rounded-full text-[11px] text-amber-100/90 font-semibold items-center gap-2 pointer-events-none opacity-80">
+                <span>💡 Зураг дээр заагаад <b>[− / +]</b>, хулганы <b>дугуй (scroll)</b> эсвэл булангийн <b>↘</b> сумаар томруулж жижигрүүлээрэй</span>
+            </div>
+
+            <!-- ALL FRAMED PHOTOS STAGE -->
+            <div id="photoNodesStage" class="absolute inset-0 w-full h-full overflow-hidden"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- STAGE CANVAS B: CINEMA 3D SPOTLIGHT SLIDESHOW MODE (`cinema`)   -->
+        <!-- =============================================================== -->
+        <div id="cinemaStageWrap" class="hidden relative w-full h-full pt-20 pb-16 px-4 sm:px-10 flex-col items-center justify-center">
+            <div id="cinemaSlideViewport" class="max-w-5xl w-full"></div>
+
+            <!-- Cinema Controls Bar -->
+            <div class="mt-5 gala-glass px-4 py-2 rounded-full flex items-center gap-3 border border-amber-300/50">
+                <button id="btnCinemaPrev" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button id="btnCinemaPause" class="px-3.5 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 text-xs font-extrabold flex items-center gap-1.5 transition">
+                    <i id="cinemaPauseIcon" class="fa-solid fa-pause"></i>
+                    <span id="cinemaPauseLabel">Авто солигдолт (6с)</span>
+                </button>
+                <span id="cinemaCounterLabel" class="text-xs font-mono font-bold text-sky-200 px-2">1 / 14</span>
+                <button id="btnCinemaNext" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty Wall State -->
+        <div id="emptyWallState" class="hidden absolute inset-0 z-20 pointer-events-none items-center justify-center">
+            <div class="mt-56 gala-glass px-7 py-5 rounded-3xl text-center border border-amber-300/60 max-w-md pointer-events-auto">
+                <p class="text-base font-extrabold text-amber-200">🎁 Эхний хүүхдийн дурсамжийг хүлээж байна...</p>
+                <p class="text-xs text-sky-100/85 mt-1">Баруун доод булангийн QR кодыг уншуулж гоёлын жаазтай зураг, захиагаа илгээгээрэй!</p>
+            </div>
+        </div>
+
+        <!-- FLOATING VIP QR PASS (Bottom-Right Corner of Big Screen) -->
+        <div id="floatingQrPass" class="fixed bottom-4 right-4 z-40 cursor-pointer group" title="Дарж тайз дүүрэн QR урилга нээх">
+            <div class="gala-glass rounded-3xl overflow-hidden border-2 border-amber-300 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_30px_rgba(251,191,36,0.28)] group-hover:scale-105 transition duration-300">
+                <div class="mhz-brand-bar h-2 w-full"></div>
+                <div class="p-3 flex items-center gap-3">
+                    <div class="relative bg-white p-2 rounded-2xl border-2 border-amber-300 shrink-0 shadow-md">
+                        <span class="absolute -top-2.5 -left-2 text-base">🎅</span>
+                        <canvas id="dockQrCanvas" width="94" height="94" class="w-20 h-20 sm:w-24 sm:h-24 block rounded-lg"></canvas>
+                        <img id="dockQrFallbackImg" alt="QR" class="hidden w-20 h-20 sm:w-24 sm:h-24 rounded-lg">
+                    </div>
+                    <div class="pr-1 max-w-[164px]">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#e31f26] to-[#f58220] text-white border border-amber-200/70 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                            ✨ VIP QR Урилга
+                        </span>
+                        <h3 class="text-xs sm:text-[13px] font-extrabold text-white leading-snug">
+                            Өөрийн жаазтай зураг & захиагаа илгээгээрэй!
+                        </h3>
+                        <p class="text-[10.5px] text-amber-200 mt-1 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-expand"></i> Томруулах
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. GUEST MOBILE QR & INTERACTIVE FRAME STUDIO (`?mode=submit`)      -->
+    <!-- =================================================================== -->
+    <div id="mobileSubmitView" class="hidden relative z-20 min-h-screen pt-9 pb-24 px-3.5 sm:px-5">
+        <div class="max-w-xl mx-auto">
+
+            <!-- Official МХЗ White Clear-Space Medallion + Luxury Holiday Greeting -->
+            <div class="text-center mb-5">
+                <div class="mhz-logo-pill px-4 py-2 gap-2.5 mx-auto mb-3 border border-amber-200">
+                    <svg class="h-7 w-auto block" viewBox="0 0 176 66" aria-label="МХЗ">
+                        <use href="#mhz-official-mark"></use>
+                    </svg>
+                    <div class="text-[#17479e] font-extrabold text-[8.5px] leading-[1.08] uppercase text-left border-l border-[#17479e]/20 pl-2">
+                        МОНГОЛЫН<br>ХҮҮХДИЙН<br>ЗӨВЛӨЛ
+                    </div>
+                </div>
+
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold gala-gold-shimmer leading-tight">
+                    Шинэ Оны Дурсамжийн Студи ✨
+                </h1>
+                <p class="text-xs sm:text-sm text-sky-100/90 mt-1 font-medium">
+                    Зургаа оруулаад өөрийн дуртай гоёлын жааз, хэлбэр, хэмжээгээр чимэглэн том дэлгэц рүү илгээгээрэй!
+                </p>
+            </div>
+
+            <!-- Mobile Mode Switch Tabs -->
+            <div class="gala-glass p-1.5 rounded-2xl flex gap-1.5 mb-5">
+                <button id="mobTabStudio" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm gala-btn-crimson flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Жааз & Зураг Илгээх</span>
+                </button>
+                <button id="mobTabFeed" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-sky-100/80 hover:text-white transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart text-[#e31f26]"></i>
+                    <span>Найзуудын Самбар</span>
+                    <span id="mobGalleryCount" class="px-2 py-0.5 text-[10px] rounded-full bg-[#17479e] text-amber-200 border border-amber-300/40">14</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: LIVE FRAME CUSTOMIZER STUDIO -->
+            <div id="mobStudioPanel">
+                <form id="mhzUploadForm" class="gala-glass rounded-3xl overflow-hidden border-2 border-amber-300/55 shadow-2xl">
+                    <div class="mhz-brand-bar h-2 w-full"></div>
+
+                    <!-- STICKY / PROMINENT LIVE INTERACTIVE FRAME PREVIEW -->
+                    <div class="bg-gradient-to-b from-[#040d26]/90 via-[#0b2050]/75 to-[#06122e]/90 p-4 sm:p-5 border-b border-amber-300/25">
+                        <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-amber-200/90 mb-2">
+                            <span>👀 Бодит харагдац (Том дэлгэц дээр):</span>
+                            <span id="previewBadgeInfo" class="px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200">Полароид • Алтан Тансаг</span>
+                        </div>
+                        <div id="liveStudioPreviewStage" class="min-h-[245px] flex items-center justify-center py-3 overflow-hidden"></div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-5">
+
+                        <!-- STEP 1: UPLOAD PHOTO OR PICK BUILT-IN HOLIDAY SCENE -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                                    📸 1. Зургаа оруулах <span class="text-[#e31f26]">*</span>
+                                </label>
+                                <span id="photoCompressBadge" class="text-[11px] text-emerald-300 font-semibold">Хурдан шахалттай (800px)</span>
+                            </div>
+
+                            <input type="file" id="kidPhotoInput" accept="image/*" class="hidden">
+
+                            <div id="kidPhotoDropzone" class="border-2 border-dashed border-amber-300/75 hover:border-amber-200 bg-gradient-to-br from-[#17479e]/45 via-[#08193e]/75 to-[#7c0d16]/45 rounded-2xl p-4 text-center cursor-pointer transition group">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#e31f26] to-[#f58220] border-2 border-amber-200 text-white flex items-center justify-center mx-auto mb-2 text-xl shadow-lg group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                                <p class="text-sm font-extrabold text-white">Утаснаас зураг сонгох / Камераар дарах</p>
+                                <p class="text-[11px] text-sky-100/75 mt-0.5">Найзуудтайгаа эсвэл ганцаараа авахуулсан дурсамжийн зураг</p>
+                            </div>
+
+                            <div id="kidSelectedPhotoBar" class="hidden mt-2 p-2.5 rounded-2xl bg-[#0b2559]/90 border border-amber-300/60 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img id="kidThumbImg" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover border-2 border-amber-300 shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-amber-200 truncate">Зураг орлоо! ✨</p>
+                                        <p id="kidPhotoMetaText" class="text-[11px] text-emerald-300 truncate">Илгээхэд бэлэн</p>
+                                    </div>
+                                </div>
+                                <button type="button" id="btnChangeKidPhoto" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-amber-200 shrink-0">
+                                    Өөр зураг
+                                </button>
+                            </div>
+
+                            <!-- 6 Illustrated Festive Winter/New Year Scene Presets -->
+                            <div class="mt-3">
+                                <p class="text-[11px] font-bold text-sky-100/85 mb-1.5">🎄 Эсвэл шинэ жилийн гоёлын зураг сонгох:</p>
+                                <div id="presetSceneStrip" class="grid grid-cols-6 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: CHOOSE FRAME SHAPE (6 Shapes) -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+                                🖼️ 2. Жаазны хэлбэр сонгох (6 загвар)
+                            </label>
+                            <div id="shapePickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                                <button type="button" data-shape="polaroid" class="shape-opt ring-2 ring-amber-300 bg-[#17479e] text-amber-200 font-extrabold py-2.5 px-3 rounded-xl border border-amber-300/70 flex items-center gap-2">
+                                    <span>📸</span><span>Полароид</span>
+                                </button>
+                                <button type="button" data-shape="bauble" class="shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2">
+                                    <span>🎄</span><span>Бөмбөлөг</span>
+                                </button>
+                                <button type="button" data-shape="arch" class="shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2">
+                                    <span>🏛️</span><span>Хааны Арк</span>
+                                </button>
+                                <button type="button" data-shape="wide" class="shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2">
+                                    <span>↔️</span><span>Ил Захидал</span>
+                                </button>
+                                <button type="button" data-shape="portrait" class="shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2">
+                                    <span>📏</span><span>Босоо Жааз</span>
+                                </button>
+                                <button type="button" data-shape="stamp" class="shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2">
+                                    <span>📮</span><span>Баярын Марк</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: CHOOSE LUXURY FRAME FINISH (7 Styles) -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+                                ✨ 3. Гоёлын жаазны өнгө & гадаргуу (7 төрөл)
+                            </label>
+                            <div id="stylePickerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] font-extrabold">
+                                <button type="button" data-fstyle="gold" class="fstyle-opt ring-2 ring-white py-2 px-2.5 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 text-amber-950 border border-white shadow">
+                                    ✨ Алтан Тансаг
+                                </button>
+                                <button type="button" data-fstyle="crimson" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#e31f26] to-red-900 text-white border border-amber-300/60">
+                                    ❤️ Улаан Хилэн
+                                </button>
+                                <button type="button" data-fstyle="emerald" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#0db14b] to-emerald-900 text-white border border-amber-300/60">
+                                    🌲 Гацуур Ногоон
+                                </button>
+                                <button type="button" data-fstyle="sapphire" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#2b93d1] to-[#17479e] text-white border border-sky-200/70">
+                                    💎 МХЗ Болор Хөх
+                                </button>
+                                <button type="button" data-fstyle="pearl" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl bg-white text-[#17479e] border border-amber-300">
+                                    ❄️ Цасан Сувд
+                                </button>
+                                <button type="button" data-fstyle="candy" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl bg-gradient-to-r from-red-600 via-white to-red-600 text-red-950 border border-white">
+                                    🍬 Зул Сарын Чихэр
+                                </button>
+                                <button type="button" data-fstyle="prism" class="fstyle-opt opacity-80 py-2 px-2.5 rounded-xl mhz-brand-bar text-white border border-amber-200 col-span-2">
+                                    🌈 МХЗ Солонгон Титэм
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: CORNER TOPPER STICKER & CARD SIZE ON WALL -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 8 Optional Corner Toppers -->
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+                                    🎅 4. Булангийн чимэглэл
+                                </label>
+                                <div id="stickerPickerGrid" class="grid grid-cols-4 gap-1.5">
+                                    <button type="button" data-sticker="none" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-[11px] font-bold text-sky-200 border border-white/15 opacity-80">Цэвэр</button>
+                                    <button type="button" data-sticker="🎅" class="sticker-opt ring-2 ring-amber-300 bg-[#e31f26]/80 py-1.5 rounded-xl text-lg border border-amber-300">🎅</button>
+                                    <button type="button" data-sticker="🎄" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">🎄</button>
+                                    <button type="button" data-sticker="🦌" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">🦌</button>
+                                    <button type="button" data-sticker="❄️" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">❄️</button>
+                                    <button type="button" data-sticker="⭐" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">⭐</button>
+                                    <button type="button" data-sticker="🎁" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">🎁</button>
+                                    <button type="button" data-sticker="🥂" class="sticker-opt bg-black/35 py-1.5 rounded-xl text-lg border border-white/15 opacity-80">🥂</button>
+                                </div>
+                            </div>
+
+                            <!-- Guest Initial Card Size Choice -->
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+                                    📐 5. Дэлгэц дээрх хэмжээ
+                                </label>
+                                <div id="guestSizePickerGrid" class="grid grid-cols-2 gap-1.5 text-xs">
+                                    <button type="button" data-scale="0.78" class="gsize-opt bg-black/35 text-sky-100/85 font-bold py-2 px-2.5 rounded-xl border border-white/15">
+                                        Жижиг (S)
+                                    </button>
+                                    <button type="button" data-scale="1" class="gsize-opt ring-2 ring-amber-300 bg-[#17479e] text-amber-200 font-extrabold py-2 px-2.5 rounded-xl border border-amber-300/70">
+                                        Дунд (M)
+                                    </button>
+                                    <button type="button" data-scale="1.26" class="gsize-opt bg-black/35 text-sky-100/85 font-bold py-2 px-2.5 rounded-xl border border-white/15">
+                                        Том (L)
+                                    </button>
+                                    <button type="button" data-scale="1.52" class="gsize-opt bg-black/35 text-sky-100/85 font-bold py-2 px-2.5 rounded-xl border border-white/15">
+                                        Онцгой том (XL)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 5: CHILD'S NAME & COUNCIL BRANCH -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="inputKidName" class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+                                    👤 6. Таны нэр <span class="text-[#e31f26]">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="inputKidName"
+                                    maxlength="38"
+                                    required
+                                    placeholder="Ж нь: Анужин"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-sky-300/35 focus:border-amber-300 focus:ring-2 focus:ring-amber-300/30 outline-none text-white placeholder-sky-100/40 text-sm font-bold"
+                                >
+                            </div>
+                            <div>
+                                <label for="inputKidBranch" class="block text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-1.5">
+                                    🏛️ Салбар зөвлөл
+                                </label>
+                                <select
+                                    id="inputKidBranch"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#071636] border border-sky-300/35 focus:border-amber-300 outline-none text-white text-sm font-semibold"
+                                >
+                                    <option value="Үндэсний МХЗ">Үндэсний МХЗ</option>
+                                    <option value="Нийслэлийн ХЗ">Нийслэлийн ХЗ</option>
+                                    <option value="Налайх дүүргийн ХЗ">Налайх дүүргийн ХЗ</option>
+                                    <option value="Сүхбаатар дүүргийн ХЗ">Сүхбаатар дүүргийн ХЗ</option>
+                                    <option value="Хан-Уул дүүргийн ХЗ">Хан-Уул дүүргийн ХЗ</option>
+                                    <option value="Баянзүрх дүүргийн ХЗ">Баянзүрх дүүргийн ХЗ</option>
+                                    <option value="Баянгол дүүргийн ХЗ">Баянгол дүүргийн ХЗ</option>
+                                    <option value="Чингэлтэй дүүргийн ХЗ">Чингэлтэй дүүргийн ХЗ</option>
+                                    <option value="Сонгинохайрхан ХЗ">Сонгинохайрхан ХЗ</option>
+                                    <option value="Багануур дүүргийн ХЗ">Багануур дүүргийн ХЗ</option>
+                                    <option value="Багахангай дүүргийн ХЗ">Багахангай дүүргийн ХЗ</option>
+                                    <option value="Архангай аймгийн ХЗ">Архангай аймгийн ХЗ</option>
+                                    <option value="Баян-Өлгий аймгийн ХЗ">Баян-Өлгий аймгийн ХЗ</option>
+                                    <option value="Баянхонгор аймгийн ХЗ">Баянхонгор аймгийн ХЗ</option>
+                                    <option value="Булган аймгийн ХЗ">Булган аймгийн ХЗ</option>
+                                    <option value="Говь-Алтай аймгийн ХЗ">Говь-Алтай аймгийн ХЗ</option>
+                                    <option value="Говьсүмбэр аймгийн ХЗ">Говьсүмбэр аймгийн ХЗ</option>
+                                    <option value="Дархан-Уул аймгийн ХЗ">Дархан-Уул аймгийн ХЗ</option>
+                                    <option value="Дорноговь аймгийн ХЗ">Дорноговь аймгийн ХЗ</option>
+                                    <option value="Дорнод аймгийн ХЗ">Дорнод аймгийн ХЗ</option>
+                                    <option value="Дундговь аймгийн ХЗ">Дундговь аймгийн ХЗ</option>
+                                    <option value="Завхан аймгийн ХЗ">Завхан аймгийн ХЗ</option>
+                                    <option value="Орхон аймгийн ХЗ">Орхон аймгийн ХЗ</option>
+                                    <option value="Өвөрхангай аймгийн ХЗ">Өвөрхангай аймгийн ХЗ</option>
+                                    <option value="Өмнөговь аймгийн ХЗ">Өмнөговь аймгийн ХЗ</option>
+                                    <option value="Сүхбаатар аймгийн ХЗ">Сүхбаатар аймгийн ХЗ</option>
+                                    <option value="Сэлэнгэ аймгийн ХЗ">Сэлэнгэ аймгийн ХЗ</option>
+                                    <option value="Төв аймгийн ХЗ">Төв аймгийн ХЗ</option>
+                                    <option value="Увс аймгийн ХЗ">Увс аймгийн ХЗ</option>
+                                    <option value="Ховд аймгийн ХЗ">Ховд аймгийн ХЗ</option>
+                                    <option value="Хөвсгөл аймгийн ХЗ">Хөвсгөл аймгийн ХЗ</option>
+                                    <option value="Хэнтий аймгийн ХЗ">Хэнтий аймгийн ХЗ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- STEP 6: OPTIONAL NEW YEAR WISH / LETTER -->
+                        <div class="rounded-2xl bg-[#0a1f4d]/80 border border-amber-300/35 p-3.5">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="inputKidLetter" class="text-xs font-extrabold uppercase tracking-wider text-amber-200">
+                                    💌 7. Шинэ жилийн захиа / хүсэл (Заавал биш)
+                                </label>
+                                <span id="letterCharCount" class="text-[11px] text-sky-200/75 font-mono">0 / 350</span>
+                            </div>
+                            <textarea
+                                id="inputKidLetter"
+                                rows="3"
+                                maxlength="350"
+                                placeholder="МХЗ-ийн бүх найзууддаа шинэ оны халуун мэнд хүргэе! Ирэх ондоо хүсэл мөрөөдөл бүр нь биелэх болтугай ✨🎄"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#fffcf5] text-[#0f2963] placeholder-[#17479e]/40 border-2 border-amber-300 focus:ring-2 focus:ring-amber-300 outline-none font-hand text-xl leading-snug resize-none mt-1"
+                            ></textarea>
+
+                            <div id="quickLetterPrompts" class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" class="prompt-chip px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] text-amber-100 border border-amber-300/30 font-semibold">
+                                    🎄 МХЗ-ийн найзууддаа шинэ оны мэнд!
+                                </button>
+                                <button type="button" class="prompt-chip px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] text-amber-100 border border-amber-300/30 font-semibold">
+                                    ✨ Тэгш оролцоо — Хязгааргүй боломж!
+                                </button>
+                                <button type="button" class="prompt-chip px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] text-amber-100 border border-amber-300/30 font-semibold">
+                                    ❤️ Хамтдаа бүтээсэн дурсамжид баярлалаа!
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SUBMIT TO BIG LED STAGE -->
+                        <button type="submit" id="btnSendToGalaxy" class="w-full gala-btn-crimson py-4 rounded-2xl text-base flex items-center justify-center gap-2 shadow-2xl">
+                            <span>🚀 Том Дэлгэц Рүү Илгээх ✨</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Upload Celebration Panel -->
+                <div id="mobSuccessPanel" class="hidden gala-glass rounded-3xl p-6 text-center space-y-5 border-2 border-amber-300">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#0db14b] to-[#17479e] border-2 border-amber-300 text-3xl flex items-center justify-center mx-auto shadow-lg">
+                        🎉
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold gala-gold-shimmer">Тайзны дэлгэц рүү нислээ!</h3>
+                        <p class="text-xs sm:text-sm text-sky-100/90 mt-1">
+                            Таны сонгосон гоёлын жаазтай дурсамж том дэлгэц дээр гэрэлтэн гарч байна! 🎄✨
+                        </p>
+                    </div>
+                    <div id="mobSuccessPreview" class="flex justify-center py-2"></div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button type="button" id="btnUploadMore" class="flex-1 gala-btn-crimson py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Өөр зураг чимэглэх
+                        </button>
+                        <button type="button" id="btnSeeFriendsFeed" class="flex-1 gala-btn-sapphire py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-images"></i> Найзуудын самбар үзэх
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MOBILE FRIENDS FEED -->
+            <div id="mobFeedPanel" class="hidden space-y-4">
+                <div id="mobGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FLOATING PREVIEW MODE SWITCHER (`🖥️ Том дэлгэц` / `📱 Зочны утас`)  -->
+    <!-- =================================================================== -->
+    <div class="fixed bottom-4 left-4 z-50">
+        <button id="btnSwitchAppMode" class="gala-glass hover:border-amber-300 px-4 py-2.5 rounded-full text-xs font-extrabold text-amber-200 flex items-center gap-2 shadow-2xl transition border border-amber-300/70">
+            <span id="switchModeEmoji">📱</span>
+            <span id="switchModeText">Зочны утас (QR)</span>
+        </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- NEW ARRIVAL CENTER-STAGE SPOTLIGHT OVERLAY (4.5s Fireworks Pop)     -->
+    <!-- =================================================================== -->
+    <div id="arrivalSpotlightOverlay" class="hidden fixed inset-0 z-[80] pointer-events-none flex items-center justify-center p-4 bg-black/65 backdrop-blur-[5px]">
+        <div id="arrivalSpotlightContent" class="pointer-events-auto max-w-4xl w-full"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GRAND GALA LETTER, PHOTO & HOST LIVE FRAME/SIZE CUSTOMIZER MODAL    -->
+    <!-- =================================================================== -->
+    <div id="galaLightboxModal" class="hidden fixed inset-0 z-[95] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="max-w-4xl w-full relative my-auto">
+            <button id="btnCloseLightbox" class="absolute -top-11 right-0 w-10 h-10 rounded-full bg-[#e31f26] hover:brightness-110 border-2 border-amber-300 text-white flex items-center justify-center shadow-lg transition z-10">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="galaLightboxBody"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- GIANT STAGE-FILLING VIP QR INVITATION MODAL                         -->
+    <!-- =================================================================== -->
+    <div id="giantQrModal" class="hidden fixed inset-0 z-[98] bg-black/88 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="gala-glass rounded-[2.2rem] max-w-lg w-full overflow-hidden text-center border-2 border-amber-300 shadow-[0_0_95px_rgba(23,71,158,0.85)] relative">
+            <div class="mhz-brand-bar h-3 w-full"></div>
+            <button id="btnCloseGiantQr" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#e31f26] hover:brightness-110 border border-amber-300 text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="p-6 sm:p-8">
+                <div class="mhz-logo-pill px-4 py-2 gap-2.5 mx-auto mb-4">
+                    <svg class="h-7 w-auto block" viewBox="0 0 176 66" aria-label="МХЗ">
+                        <use href="#mhz-official-mark"></use>
+                    </svg>
+                    <div class="text-[#17479e] font-extrabold text-[8.5px] leading-[1.08] uppercase text-left border-l border-[#17479e]/20 pl-2">
+                        МОНГОЛЫН<br>ХҮҮХДИЙН<br>ЗӨВЛӨЛ
+                    </div>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold gala-gold-shimmer mb-1.5">
+                    QR Уншуулаад Дурсамжаа Нэмээрэй! 🎄
+                </h2>
+                <p class="text-xs sm:text-sm text-sky-100/90 mb-6">
+                    Утасныхаа камераар уншуулж өөрийн дуртай <b>гоёлын жааз, хэлбэр, хэмжээг</b> сонгон зураг & захиагаа илгээгээрэй 📸💌
+                </p>
+
+                <div class="bg-white p-5 rounded-3xl inline-block border-4 border-amber-300 shadow-[0_0_60px_rgba(251,191,36,0.5)] relative mx-auto">
+                    <span class="absolute -top-4 -left-4 text-3xl">🎅</span>
+                    <span class="absolute -top-4 -right-4 text-3xl">🎄</span>
+                    <span class="absolute -bottom-4 -left-4 text-3xl">🎁</span>
+                    <span class="absolute -bottom-4 -right-4 text-3xl">❄️</span>
+                    <canvas id="giantQrCanvas" width="290" height="290" class="w-64 h-64 sm:w-72 sm:h-72 block rounded-xl"></canvas>
+                    <img id="giantQrFallbackImg" alt="QR" class="hidden w-64 h-64 sm:w-72 sm:h-72 rounded-xl">
+                </div>
+
+                <div class="mt-5 flex items-baseline justify-center gap-1.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-white">ТЭГШ ОРОЛЦОО • Хязгааргүй</span>
+                    <span class="font-brush text-xl text-[#fb923c]">Боломж</span>
+                </div>
+                <p id="qrUrlDisplay" class="mt-2 text-[11px] text-sky-200/75 font-mono break-all px-3"></p>
+            </div>
+            <div class="mhz-brand-bar h-2.5 w-full"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ORGANIZER ALBUM, SAMPLE TOGGLE & MODERATION MODAL (`Цомог`)         -->
+    <!-- =================================================================== -->
+    <div id="albumDrawerModal" class="hidden fixed inset-0 z-[100] bg-black/88 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="gala-glass rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden border-2 border-amber-300/65">
+            <div class="mhz-brand-bar h-2 w-full"></div>
+
+            <div class="p-4 sm:p-5 border-b border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="mhz-logo-pill px-3 py-1.5">
+                        <svg class="h-5 w-auto block" viewBox="0 0 176 66"><use href="#mhz-official-mark"></use></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Бүх Дурсамжийн Цомог & Тайзны Удирдлага</h3>
+                        <p id="albumCountLabel" class="text-xs text-amber-200/90 font-semibold">Нийт 14 дурсамж</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center flex-wrap gap-2">
+                    <button id="btnResetAllSizes" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-xs font-bold text-amber-100 transition">
+                        📐 Бүх хэмжээ тэгшлэх
+                    </button>
+                    <button id="btnToggleDemos" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-amber-200 transition">
+                        🎭 Жишээ зургууд: ХАРАГДАЖ БАЙНА
+                    </button>
+                    <label class="px-3 py-1.5 rounded-xl bg-[#e31f26]/25 border border-[#e31f26]/60 text-xs font-bold text-red-100 flex items-center gap-2 cursor-pointer">
+                        <input id="chkModeration" type="checkbox" class="accent-[#e31f26] w-4 h-4">
+                        <span>🗑️ Устгах горим</span>
+                    </label>
+                    <button id="btnCloseAlbumModal" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom QR Domain Bar & Realtime Status for Vercel Deployment -->
+            <div class="px-4 sm:px-5 py-2.5 bg-black/35 border-b border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
+                    <span class="font-bold text-sky-200 shrink-0">🔗 QR Веб Хаяг (Vercel):</span>
+                    <input id="inputCustomQrUrl" type="url" placeholder="Хоосон бол одоогийн хаягийг автоматаар авна (ж нь: https://mhz-wall.vercel.app)" class="flex-1 px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white font-mono text-xs outline-none focus:border-amber-300">
+                    <button id="btnApplyQrUrl" class="px-3.5 py-1.5 rounded-lg gala-btn-sapphire text-xs shrink-0">Шинэчлэх</button>
+                </div>
+                <div id="vercelSyncBadge" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-300/40 text-amber-200 font-bold text-[11px] shrink-0">
+                    🟡 Демо горим (Firebase тохируулбал 50+ утас холбогдоно)
+                </div>
+            </div>
+
+            <div id="albumGridContainer" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CORE REAL-TIME & INTERACTIVE STAGE APPLICATION SCRIPT               -->
+    <!-- =================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =====================================================================
+        // 1. VERCEL REALTIME DATABASE ТОХИРГОО (mkhz-shine-jil ХОЛБОГДСОН)
+        // =====================================================================
+        const VERCEL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCnxD_9M8Zn23ue9NGkuO2hDaekod2KOMs",
+            authDomain: "mkhz-shine-jil.firebaseapp.com",
+            projectId: "mkhz-shine-jil",
+            storageBucket: "mkhz-shine-jil.firebasestorage.app",
+            messagingSenderId: "1014418590353",
+            appId: "1:1014418590353:web:f40f2e94061c001200cd30",
+            measurementId: "G-ZCNGYK0GMV"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mhz-gala-galaxy-2027';
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                firebaseConfig = JSON.parse(__firebase_config);
+            } else if (VERCEL_FIREBASE_CONFIG.apiKey && VERCEL_FIREBASE_CONFIG.projectId) {
+                firebaseConfig = VERCEL_FIREBASE_CONFIG;
+            }
+        } catch (e) {
+            if (VERCEL_FIREBASE_CONFIG.apiKey && VERCEL_FIREBASE_CONFIG.projectId) {
+                firebaseConfig = VERCEL_FIREBASE_CONFIG;
+            }
+        }
+
+        const syncChannel = typeof BroadcastChannel !== 'undefined'
+            ? new BroadcastChannel('mhz_gala_galaxy_2027_sync')
+            : null;
+
+        // =====================================================================
+        // 2. FRAME METADATA, ILLUSTRATED HOLIDAY SVG SCENES & 14 SEED MEMORIES
+        // =====================================================================
+        const SHAPE_LABELS = {
+            polaroid: 'Полароид',
+            bauble: 'Бөмбөлөг',
+            arch: 'Хааны Арк',
+            wide: 'Ил Захидал',
+            portrait: 'Босоо Жааз',
+            stamp: 'Баярын Марк'
+        };
+
+        const STYLE_LABELS = {
+            gold: 'Алтан Тансаг',
+            crimson: 'Улаан Хилэн',
+            emerald: 'Гацуур Ногоон',
+            sapphire: 'МХЗ Болор Хөх',
+            pearl: 'Цасан Сувд',
+            candy: 'Зул Сарын Чихэр',
+            prism: 'МХЗ Солонго'
+        };
+
+        const ALL_SHAPES = Object.keys(SHAPE_LABELS);
+        const ALL_STYLES = Object.keys(STYLE_LABELS);
+
+        // Rich Illustrated Winter/New Year SVG Artwork Generator (100% Zero-Broken-Image Guarantee + Preset Scenes)
+        function buildIllustratedHolidaySvg(themeIndex = 0) {
+            const scenes = [
+                { bg1: '#07193f', bg2: '#17479e', accent: '#fbbf24', icon: '🎄', sub: '✨ 2027 ✨', title: 'ШИНЭ ОНЫ МЭНД' },
+                { bg1: '#4c0519', bg2: '#e31f26', accent: '#fde047', icon: '🎅', sub: '❄️ МХЗ ❄️', title: 'БАЯРЫН МЭНД' },
+                { bg1: '#052e16', bg2: '#0db14b', accent: '#fef08a', icon: '🦌', sub: '🌟 ХҮСЭЛ 🌟', title: 'МӨРӨӨДӨЛ БИЕЛЭГ' },
+                { bg1: '#1e1b4b', bg2: '#a3238e', accent: '#fbcfe8', icon: '🎁', sub: '💫 ДУРСАМЖ 💫', title: 'ХАМТДАА ГЭРЭЛТЬЕ' },
+                { bg1: '#082f49', bg2: '#2b93d1', accent: '#e0f2fe', icon: '⛄', sub: '❄️ ӨВЛИЙН ҮЛГЭР ❄️', title: 'ЦАСАН БАЯР' },
+                { bg1: '#451a03', bg2: '#f58220', accent: '#fef9c3', icon: '🥂', sub: '🎆 ГАЛА ҮДЭШ 🎆', title: 'АМЖИЛТ ДҮҮРЭН' }
+            ];
+            const sc = scenes[themeIndex % scenes.length];
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${sc.bg1}"/>
+                        <stop offset="100%" stop-color="${sc.bg2}"/>
+                    </linearGradient>
+                    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="${sc.accent}" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="${sc.accent}" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="640" height="480" fill="url(#bg)"/>
+                <circle cx="320" cy="215" r="210" fill="url(#glow)"/>
+                <circle cx="90" cy="80" r="4" fill="#fff" opacity="0.75"/>
+                <circle cx="540" cy="95" r="5" fill="${sc.accent}" opacity="0.85"/>
+                <circle cx="130" cy="360" r="3.5" fill="#fff" opacity="0.65"/>
+                <circle cx="515" cy="340" r="4.5" fill="${sc.accent}" opacity="0.8"/>
+                <circle cx="210" cy="120" r="2.5" fill="#fff" opacity="0.6"/>
+                <circle cx="440" cy="145" r="3" fill="#fff" opacity="0.7"/>
+                <path d="M0 415 Q160 375 320 410 T640 400 L640 480 L0 480 Z" fill="#ffffff" opacity="0.14"/>
+                <text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" font-size="135">${sc.icon}</text>
+                <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="${sc.accent}" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">${sc.sub}</text>
+                <text x="50%" y="78%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="26" letter-spacing="3">${sc.title}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        window.__mhzGalaFallback = function(imgEl, idx = 0) {
+            imgEl.onerror = null;
+            imgEl.src = buildIllustratedHolidaySvg(idx);
+        };
+
+        const BUILTIN_HOLIDAY_SCENES = [
+            { label: 'Сүлд мод', svgIndex: 0, url: buildIllustratedHolidaySvg(0) },
+            { label: 'Санта бэлэг', svgIndex: 1, url: buildIllustratedHolidaySvg(1) },
+            { label: 'Цаа буга', svgIndex: 2, url: buildIllustratedHolidaySvg(2) },
+            { label: 'Дурсамж бэлэг', svgIndex: 3, url: buildIllustratedHolidaySvg(3) },
+            { label: 'Цасан хүн', svgIndex: 4, url: buildIllustratedHolidaySvg(4) },
+            { label: 'Гала үдэш', svgIndex: 5, url: buildIllustratedHolidaySvg(5) }
+        ];
+
+        // 14 Diverse Seed Submissions Across Mongolian Aimags & Districts Showcasing All 6 Shapes, 7 Luxury Styles & Varied Sizes
+        const DEMO_GALA_MEMORIES = [
+            {
+                id: 'demo-1', author: 'Анужин', branch: 'Үндэсний МХЗ',
+                letter: 'МХЗ-ийн 21 аймаг, 9 дүүргийн бүх найзууддаа шинэ оны халуун мэнд хүргэе! Тэгш оролцоо — Хязгааргүй боломжоор дүүрэн жил байх болтугай! 🎄✨',
+                shape: 'polaroid', frameStyle: 'gold', sticker: '🎅', customScale: 1.28,
+                photoUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
+                likes: 29, isDemo: true, createdAt: Date.now() - 1400000
+            },
+            {
+                id: 'demo-2', author: 'Тэмүүлэн', branch: 'Налайх дүүргийн ХЗ',
+                letter: 'Налайхын Хүүхдийн зөвлөлийн хамт олноос баярын мэнд дэвшүүлье! Энэ жилийн чуулган үнэхээр мартагдашгүй гоё байлаа 🔥',
+                shape: 'wide', frameStyle: 'sapphire', sticker: '🎄', customScale: 1.22,
+                photoUrl: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80',
+                likes: 24, isDemo: true, createdAt: Date.now() - 1300000
+            },
+            {
+                id: 'demo-3', author: 'Халиун', branch: 'Нийслэлийн ХЗ',
+                letter: '',
+                shape: 'bauble', frameStyle: 'crimson', sticker: '❄️', customScale: 1.05,
+                photoUrl: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
+                likes: 18, isDemo: true, createdAt: Date.now() - 1200000
+            },
+            {
+                id: 'demo-4', author: 'Билгүүн', branch: 'Дархан-Уул аймгийн ХЗ',
+                letter: 'Шинэ ондоо хүүхэд бүрийн дуу хоолой улам тод сонсогдож, хамтдаа олон сайн үйлс бүтээцгээе! 🌟',
+                shape: 'arch', frameStyle: 'emerald', sticker: '🦌', customScale: 1.15,
+                photoUrl: 'https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=800&q=80',
+                likes: 22, isDemo: true, createdAt: Date.now() - 1100000
+            },
+            {
+                id: 'demo-5', author: 'Номин-Эрдэнэ', branch: 'Баянхонгор аймгийн ХЗ',
+                letter: 'Хамгийн дулаахан, хамгийн эрч хүчтэй гэр бүл бол МХЗ шүү ❤️ Шинэ жилийн мэнд!',
+                shape: 'portrait', frameStyle: 'pearl', sticker: '⭐', customScale: 0.96,
+                photoUrl: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80',
+                likes: 20, isDemo: true, createdAt: Date.now() - 1000000
+            },
+            {
+                id: 'demo-6', author: 'Мөнхжин', branch: 'Сүхбаатар дүүргийн ХЗ',
+                letter: 'Ирэх 2027 ондоо илүү том зорилго тавьж, мөрөөдөлдөө хамтдаа хүрцгээе! 🎁✨',
+                shape: 'stamp', frameStyle: 'candy', sticker: '🎁', customScale: 1.08,
+                photoUrl: 'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=80',
+                likes: 27, isDemo: true, createdAt: Date.now() - 900000
+            },
+            {
+                id: 'demo-7', author: 'Энхжин', branch: 'Орхон аймгийн ХЗ',
+                letter: '',
+                shape: 'bauble', frameStyle: 'prism', sticker: '🥂', customScale: 1.32,
+                photoUrl: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80',
+                likes: 31, isDemo: true, createdAt: Date.now() - 800000
+            },
+            {
+                id: 'demo-8', author: 'Төгөлдөр', branch: 'Хан-Уул дүүргийн ХЗ',
+                letter: 'Өвлийн өвгөнөөс хүссэн бэлгээ аваарай манайхаан! Бүгдэд нь сурлагын өндөр амжилт! 🎅',
+                shape: 'polaroid', frameStyle: 'crimson', sticker: '🎅', customScale: 0.86,
+                photoUrl: 'https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=800&q=80',
+                likes: 19, isDemo: true, createdAt: Date.now() - 700000
+            },
+            {
+                id: 'demo-9', author: 'Мишээл', branch: 'Архангай аймгийн ХЗ',
+                letter: '',
+                shape: 'arch', frameStyle: 'gold', sticker: '❄️', customScale: 0.92,
+                photoUrl: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
+                likes: 16, isDemo: true, createdAt: Date.now() - 600000
+            },
+            {
+                id: 'demo-10', author: 'Чингүүн', branch: 'Хөвсгөл аймгийн ХЗ',
+                letter: 'Цаст Хөвсгөл далайн эргээс МХЗ-ийн бүх андууддаа шинэ оны халуун дулаан мэндчилгээ илгээж байна! ❄️💙',
+                shape: 'wide', frameStyle: 'pearl', sticker: '🦌', customScale: 1.14,
+                photoUrl: 'https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=800&q=80',
+                likes: 25, isDemo: true, createdAt: Date.now() - 500000
+            },
+            {
+                id: 'demo-11', author: 'Сондор', branch: 'Чингэлтэй дүүргийн ХЗ',
+                letter: '',
+                shape: 'stamp', frameStyle: 'sapphire', sticker: '⭐', customScale: 0.84,
+                photoUrl: BUILTIN_HOLIDAY_SCENES[0].url,
+                likes: 15, isDemo: true, createdAt: Date.now() - 400000
+            },
+            {
+                id: 'demo-12', author: 'Дөлгөөн', branch: 'Баянзүрх дүүргийн ХЗ',
+                letter: 'Том дэлгэц дээр бүх найзуудын маань зураг өөр өөрийн гоёлын жаазтай эргэлдэж байгаа нь ямар гоё юм бэ! ✨',
+                shape: 'portrait', frameStyle: 'emerald', sticker: '🎄', customScale: 1.04,
+                photoUrl: 'https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=800&q=80',
+                likes: 28, isDemo: true, createdAt: Date.now() - 300000
+            },
+            {
+                id: 'demo-13', author: 'Маргад', branch: 'Дорнод аймгийн ХЗ',
+                letter: 'Эх орны зүүн хязгаараас шинэ оны анхны нарны цацрагтай мэндчилж байна! 🌅🥂',
+                shape: 'bauble', frameStyle: 'gold', sticker: '🥂', customScale: 0.95,
+                photoUrl: BUILTIN_HOLIDAY_SCENES[5].url,
+                likes: 21, isDemo: true, createdAt: Date.now() - 200000
+            },
+            {
+                id: 'demo-14', author: 'Цэлмэг', branch: 'Өмнөговь аймгийн ХЗ',
+                letter: 'Говийн халуун сэтгэлтэй хүүхдүүдээс бүгдэд нь аз жаргал хүсье! 🎉',
+                shape: 'polaroid', frameStyle: 'prism', sticker: '🎁', customScale: 1.18,
+                photoUrl: 'https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=800&q=80',
+                likes: 23, isDemo: true, createdAt: Date.now() - 100000
+            }
+        ];
+
+        // =====================================================================
+        // 3. CENTRAL APPLICATION STATE
+        // =====================================================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const startInSubmitMode = urlParams.get('mode') === 'submit';
+
+        const SPEED_PRESETS = [
+            { label: '0.5x', mult: 0.45 },
+            { label: '1x', mult: 0.88 },
+            { label: '1.8x', mult: 1.6 }
+        ];
+
+        const state = {
+            viewMode: startInSubmitMode ? 'submit' : 'wall', // 'wall' | 'submit'
+            stageMode: 'galaxy',                             // 'galaxy' | 'freeform' | 'cinema'
+            centerHubState: 'full',                          // 'full' | 'compact' | 'hidden'
+            hudCollapsed: false,
+
+            // Global & Individual Photo Sizing
+            globalPhotoScale: 1.0,                           // 0.50 to 2.00
+            localScaleOverrides: new Map(),                  // id -> scale (0.55 to 2.60)
+            localStyleOverrides: new Map(),                  // id -> { shape, frameStyle, sticker }
+            freeformPositions: new Map(),                    // id -> { xNorm: -0.42..0.42, yNorm: -0.38..0.38 }
+
+            // Orbit & Cinema state
+            isOrbitPlaying: true,
+            speedPresetIndex: 1,
+            hoveredNodeId: null,
+            activeDragState: null,                           // For corner resize or freeform card drag
+
+            cinemaIndex: 0,
+            cinemaPlaying: true,
+
+            // Guest Mobile Studio Form state
+            formPhotoUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
+            formShape: 'polaroid',
+            formStyle: 'gold',
+            formSticker: '🎅',
+            formScale: 1.0,
+
+            // Organizer & Realtime Data
+            customQrBaseUrl: '',
+            showDemos: true,
+            moderationMode: false,
+            cloudMemories: [],
+            localUploadedMemories: [],
+            knownCloudIds: new Set(),
+            initialCloudLoaded: false,
+            likedIds: new Set(),
+            activeLightboxId: null,
+
+            // 60FPS Stage Registry
+            stageEntries: [],
+            globalOrbitAngle: 0,
+            lastFrameTime: performance.now(),
+
+            // Firebase handles
+            db: null,
+            user: null,
+            isCloudReady: false
+        };
+
+        // =====================================================================
+        // 4. HELPERS
+        // =====================================================================
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return (h >>> 0) / 4294967295;
+        }
+
+        function clamp(val, min, max) {
+            return Math.min(max, Math.max(min, val));
+        }
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(msg, tone = 'info') {
+            const stack = document.getElementById('toastStack');
+            const el = document.createElement('div');
+            const bg = tone === 'error'
+                ? 'bg-[#7c0d16]/95 border-[#e31f26] text-red-100'
+                : 'bg-[#0b2254]/95 border-amber-300 text-amber-100';
+            el.className = `px-4 py-2.5 rounded-2xl border-2 ${bg} text-xs font-extrabold shadow-2xl pointer-events-auto transition-all duration-300`;
+            el.innerHTML = msg;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 260);
+            }, 3000);
+        }
+
+        // Resolve effective item properties including live host overrides
+        function getEffectiveItem(rawItem) {
+            const stylePatch = state.localStyleOverrides.get(rawItem.id) || {};
+            const scaleOverride = state.localScaleOverrides.get(rawItem.id);
+            const rawShape = stylePatch.shape || rawItem.shape || 'polaroid';
+            const rawStyle = stylePatch.frameStyle || rawItem.frameStyle || rawItem.theme || 'gold';
+            const sticker = stylePatch.sticker !== undefined ? stylePatch.sticker : (rawItem.sticker || '🎄');
+
+            const legacyStyleMap = { snow: 'pearl', red: 'crimson', green: 'emerald', blue: 'sapphire', orange: 'gold', fandango: 'prism', sky: 'sapphire' };
+            const legacyShapeMap = { 'polaroid-lg': 'polaroid', 'bauble-round': 'bauble', 'arch-dome': 'arch', 'wide-postcard': 'wide', 'tall-velvet': 'portrait', 'mini-stamp': 'stamp' };
+
+            const shape = ALL_SHAPES.includes(rawShape) ? rawShape : (legacyShapeMap[rawShape] || 'polaroid');
+            const frameStyle = ALL_STYLES.includes(rawStyle) ? rawStyle : (legacyStyleMap[rawStyle] || 'gold');
+            const customScale = clamp(Number(scaleOverride ?? rawItem.customScale ?? 1.0), 0.55, 2.6);
+
+            return {
+                ...rawItem,
+                shape,
+                frameStyle,
+                sticker,
+                customScale
+            };
+        }
+
+        function getActiveMemoriesList() {
+            const map = new Map();
+            if (state.showDemos) {
+                DEMO_GALA_MEMORIES.forEach(m => map.set(m.id, getEffectiveItem(m)));
+            }
+            state.localUploadedMemories.forEach(m => map.set(m.id, getEffectiveItem(m)));
+            state.cloudMemories.forEach(m => {
+                if (!state.showDemos && m.isDemo) return;
+                map.set(m.id, getEffectiveItem(m));
+            });
+            return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        // =====================================================================
+        // 5. QR CODE GENERATOR
+        // =====================================================================
+        function getQrTargetUrl() {
+            let base = (state.customQrBaseUrl || '').trim();
+            if (!base) {
+                base = window.location.origin + window.location.pathname;
+            }
+            base = base.split('?')[0].split('#')[0];
+            return `${base}?mode=submit`;
+        }
+
+        function updateAllQrCodes() {
+            const target = getQrTargetUrl();
+            document.getElementById('qrUrlDisplay').textContent = target;
+
+            const dockCanvas = document.getElementById('dockQrCanvas');
+            const giantCanvas = document.getElementById('giantQrCanvas');
+            const dockImg = document.getElementById('dockQrFallbackImg');
+            const giantImg = document.getElementById('giantQrFallbackImg');
+
+            if (typeof QRious !== 'undefined') {
+                dockCanvas.classList.remove('hidden');
+                giantCanvas.classList.remove('hidden');
+                dockImg.classList.add('hidden');
+                giantImg.classList.add('hidden');
+
+                new QRious({ element: dockCanvas, value: target, size: 190, background: '#ffffff', foreground: '#17479e', level: 'M' });
+                new QRious({ element: giantCanvas, value: target, size: 320, background: '#ffffff', foreground: '#17479e', level: 'M' });
+            } else {
+                const enc = encodeURIComponent(target);
+                dockCanvas.classList.add('hidden');
+                giantCanvas.classList.add('hidden');
+                dockImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=190x190&color=17479e&bgcolor=ffffff&data=${enc}`;
+                giantImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&color=17479e&bgcolor=ffffff&data=${enc}`;
+                dockImg.classList.remove('hidden');
+                giantImg.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 6. LUXURY FRAMED CARD BUILDER (6 Shapes x 7 Finishes + Stage HUD)
+        // =====================================================================
+        function buildFramedCardHTML(rawItem, options = { includeStageHud: false }) {
+            const item = getEffectiveItem(rawItem);
+            const shape = item.shape;
+            const fstyle = item.frameStyle;
+            const authorSafe = escapeHtml(item.author || 'МХЗ Гишүүн');
+            const branchTrim = (item.branch || '').trim();
+            const branchSafe = escapeHtml(branchTrim);
+            const letterTrim = (item.letter || '').trim();
+            const hasLetter = letterTrim.length > 0;
+            const letterSafe = escapeHtml(letterTrim);
+            const hasSticker = item.sticker && item.sticker !== 'none';
+            const stickerSafe = hasSticker ? escapeHtml(item.sticker) : '';
+            const fallbackSeed = Math.floor(hashString(item.id || authorSafe) * 6);
+            const photoUrl = item.photoUrl || buildIllustratedHolidaySvg(fallbackSeed);
+
+            const isLightMat = fstyle === 'pearl' || fstyle === 'gold' || fstyle === 'candy';
+            const nameColor = fstyle === 'prism' ? 'text-white' : (isLightMat ? 'text-[#17479e]' : 'text-white');
+            const branchColor = fstyle === 'prism' ? 'text-amber-200' : (isLightMat ? 'text-[#b91c1c]' : 'text-amber-200/95');
+            const letterColor = fstyle === 'prism' ? 'text-sky-100' : (isLightMat ? 'text-slate-800' : 'text-sky-100/95');
+            const needsPlate = fstyle === 'candy' || fstyle === 'prism';
+
+            const shapeTopper = shape === 'polaroid'
+                ? `<div class="polaroid-gold-tape"></div>`
+                : shape === 'bauble'
+                    ? `<div class="bauble-crown"></div>`
+                    : shape === 'stamp'
+                        ? `<div class="stamp-postmark">МХЗ ★ 2027</div>`
+                        : '';
+
+            const letterBadge = hasLetter ? `
+                <div class="letter-glow-badge absolute -top-2.5 -right-2.5 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#e31f26] to-[#f58220] border-2 border-white text-white flex items-center gap-1 text-[10px] font-extrabold shadow-lg z-20" title="Шинэ жилийн захиатай — Дарж уншаарай!">
+                    <span>💌</span><span>Захиа</span>
+                </div>
+            ` : '';
+
+            const cornerTopper = hasSticker ? `
+                <div class="absolute -top-2.5 -left-2.5 w-8 h-8 rounded-full bg-[#071636]/90 backdrop-blur-md border-2 border-amber-300 flex items-center justify-center text-base shadow-lg z-20">
+                    ${stickerSafe}
+                </div>
+            ` : '';
+
+            // Live Stage Floating Resize & Spotlight Mini-Toolbar + Bottom-Right Drag Handle
+            const pctLabel = Math.round(item.customScale * 100) + '%';
+            const stageHudHtml = options.includeStageHud ? `
+                <div class="node-resize-hud gala-glass px-2 py-1 rounded-full border border-amber-300/80 shadow-2xl flex items-center gap-1 text-[10.5px] font-extrabold">
+                    <button type="button" data-resize-step="-0.18" data-target-id="${item.id}" class="btn-card-step w-6 h-6 rounded-full bg-white/15 hover:bg-[#e31f26] text-white flex items-center justify-center transition" title="Жижигрүүлэх">−</button>
+                    <span class="px-1 text-amber-200 font-mono min-w-[38px] text-center node-scale-readout">${pctLabel}</span>
+                    <button type="button" data-resize-step="0.18" data-target-id="${item.id}" class="btn-card-step w-6 h-6 rounded-full bg-white/15 hover:bg-[#0db14b] text-white flex items-center justify-center transition" title="Томруулах">+</button>
+                    <span class="w-[1px] h-3.5 bg-white/20 mx-0.5"></span>
+                    <button type="button" data-preset-scale="0.75" data-target-id="${item.id}" class="btn-card-preset px-1.5 py-0.5 rounded hover:bg-white/20 text-sky-200" title="Жижиг">S</button>
+                    <button type="button" data-preset-scale="1" data-target-id="${item.id}" class="btn-card-preset px-1.5 py-0.5 rounded hover:bg-white/20 text-sky-200" title="Дунд">M</button>
+                    <button type="button" data-preset-scale="1.35" data-target-id="${item.id}" class="btn-card-preset px-1.5 py-0.5 rounded hover:bg-white/20 text-amber-200" title="Том">L</button>
+                    <button type="button" data-preset-scale="1.75" data-target-id="${item.id}" class="btn-card-preset px-1.5 py-0.5 rounded hover:bg-white/20 text-amber-300" title="Онцгой том">XL</button>
+                    <span class="w-[1px] h-3.5 bg-white/20 mx-0.5"></span>
+                    <button type="button" data-open-id="${item.id}" class="btn-card-spotlight px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-[#f58220] text-slate-950 font-black" title="Томруулж онцлох & Жааз солих">✨ Онцлох</button>
+                </div>
+                <div class="corner-resize-handle" data-drag-resize-id="${item.id}" title="Чирж томруулж / жижигрүүлэх">↘</div>
+            ` : '';
+
+            if (shape === 'bauble') {
+                return `
+                    <div class="gala-frame-card fshape-bauble fstyle-${fstyle}">
+                        ${stageHudHtml}
+                        ${shapeTopper}
+                        ${cornerTopper}
+                        ${letterBadge}
+                        <div class="photo-window">
+                            <img src="${photoUrl}" alt="${authorSafe}" loading="lazy" onerror="window.__mhzGalaFallback(this, ${fallbackSeed})" class="w-full h-full object-cover pointer-events-none">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#03091c]/95 via-[#03091c]/65 to-transparent pt-7 pb-2.5 px-3 text-center">
+                                <p class="text-[11.5px] font-extrabold text-amber-200 truncate">${authorSafe}</p>
+                                ${branchTrim ? `<p class="text-[9.5px] font-bold text-sky-200/90 truncate">${branchSafe}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="gala-frame-card fshape-${shape} fstyle-${fstyle}">
+                    ${stageHudHtml}
+                    ${shapeTopper}
+                    ${cornerTopper}
+                    ${letterBadge}
+                    <div class="photo-window">
+                        <img src="${photoUrl}" alt="${authorSafe}" loading="lazy" onerror="window.__mhzGalaFallback(this, ${fallbackSeed})" class="w-full h-full object-cover pointer-events-none">
+                    </div>
+                    <div class="mt-2 ${needsPlate ? 'candy-caption-plate' : 'px-1'}">
+                        <div class="flex items-center justify-between gap-1">
+                            <p class="text-[11.5px] font-extrabold ${nameColor} truncate">${authorSafe}</p>
+                            <span class="text-[10px] font-extrabold ${isLightMat && fstyle !== 'prism' ? 'text-[#e31f26]' : 'text-amber-300'} shrink-0">❤️ ${Number(item.likes || 0)}</span>
+                        </div>
+                        ${branchTrim ? `<p class="text-[9.5px] font-bold ${branchColor} truncate leading-tight">${branchSafe}</p>` : ''}
+                        ${hasLetter ? `
+                            <p class="font-hand text-[15px] leading-tight ${letterColor} truncate mt-0.5">
+                                “${letterSafe}”
+                            </p>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // 7. 60FPS STAGE ENGINE (ORBIT GALAXY + FREEFORM DRAG/RESIZE + CINEMA)
+        // =====================================================================
+        function computeBaseViewportDensityScale(totalCount) {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const screenFactor = clamp(Math.min(vw / 1400, vh / 850), 0.45, 1.12);
+            let densityFactor = 1.0;
+            if (totalCount > 14) {
+                const t = Math.min(1, (totalCount - 14) / 75);
+                densityFactor = 1.0 - t * 0.44;
+            }
+            return screenFactor * densityFactor;
+        }
+
+        function syncCenterEmblemResponsiveScale() {
+            const emblem = document.getElementById('centerGalaEmblem');
+            if (!emblem) return 1;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const eScale = clamp(Math.min(vw / 1320, vh / 820), 0.58, 1.04);
+            emblem.style.setProperty('--emblem-scale', eScale.toFixed(3));
+            return eScale;
+        }
+
+        function ensureFreeformPosition(id, idx, total) {
+            if (state.freeformPositions.has(id)) {
+                return state.freeformPositions.get(id);
+            }
+            const cols = Math.max(3, Math.ceil(Math.sqrt(total * 1.6)));
+            const rows = Math.max(2, Math.ceil(total / cols));
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+
+            const s1 = hashString(id + '-fx');
+            const s2 = hashString(id + '-fy');
+
+            const cellX = ((col + 0.5) / cols - 0.5) * 0.80;
+            const cellY = ((row + 0.5) / rows - 0.5) * 0.72 + 0.02;
+
+            let xNorm = clamp(cellX + (s1 - 0.5) * (0.55 / cols), -0.43, 0.43);
+            let yNorm = clamp(cellY + (s2 - 0.5) * (0.48 / rows), -0.37, 0.39);
+
+            if (state.centerHubState !== 'hidden' && Math.abs(xNorm) < 0.14 && Math.abs(yNorm) < 0.14) {
+                xNorm = xNorm >= 0 ? 0.19 : -0.19;
+            }
+
+            const pos = { xNorm, yNorm };
+            state.freeformPositions.set(id, pos);
+            return pos;
+        }
+
+        function rebuildStageNodes() {
+            const items = getActiveMemoriesList();
+            const stage = document.getElementById('photoNodesStage');
+            const emptyState = document.getElementById('emptyWallState');
+
+            const letterCount = items.filter(i => (i.letter || '').trim().length > 0).length;
+            document.getElementById('headerLiveStats').textContent = `${items.length} хүүхэд • ${letterCount} захиа`;
+            document.getElementById('mobGalleryCount').textContent = items.length;
+            document.getElementById('albumCountLabel').textContent = `Нийт ${items.length} дурсамж (${letterCount} захиатай)`;
+
+            if (items.length === 0) {
+                stage.innerHTML = '';
+                state.stageEntries = [];
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                renderMobileFriendsFeed(items);
+                renderAlbumModalGrid(items);
+                return;
+            }
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            const total = items.length;
+            const numRings = total <= 9 ? 2 : total <= 24 ? 3 : 4;
+            const ringWeights = numRings === 2 ? [0.42, 0.58] : numRings === 3 ? [0.26, 0.35, 0.39] : [0.20, 0.24, 0.27, 0.29];
+            const ringBuckets = Array.from({ length: numRings }, () => []);
+
+            items.forEach((item, idx) => {
+                let acc = 0;
+                const norm = (idx + 0.5) / total;
+                let chosen = numRings - 1;
+                for (let r = 0; r < numRings; r++) {
+                    acc += ringWeights[r];
+                    if (norm <= acc) { chosen = r; break; }
+                }
+                ringBuckets[chosen].push({ item, globalIdx: idx });
+            });
+
+            stage.innerHTML = '';
+            const entries = [];
+
+            syncCenterEmblemResponsiveScale();
+            const vw = Math.max(360, window.innerWidth);
+            const vh = Math.max(480, window.innerHeight);
+            const emblemCard = document.getElementById('centerEmblemCard');
+            const emblemRect = emblemCard ? emblemCard.getBoundingClientRect() : { width: 240, height: 150 };
+            const densityScale = computeBaseViewportDensityScale(total);
+
+            const safePadX = 95 * densityScale;
+            const safePadY = 85 * densityScale;
+            const dynamicMinRx = clamp((emblemRect.width * 0.5 + safePadX) / vw, 0.18, 0.30);
+            const dynamicMinRy = clamp((emblemRect.height * 0.5 + safePadY) / vh, 0.17, 0.27);
+
+            const innerMinRx = state.centerHubState === 'hidden' ? 0.12 : state.centerHubState === 'compact' ? Math.max(0.16, dynamicMinRx * 0.78) : dynamicMinRx;
+            const innerMinRy = state.centerHubState === 'hidden' ? 0.12 : state.centerHubState === 'compact' ? Math.max(0.15, dynamicMinRy * 0.78) : dynamicMinRy;
+
+            ringBuckets.forEach((bucket, rIdx) => {
+                const ringProgress = numRings === 1 ? 0.6 : rIdx / (numRings - 1);
+                const baseRxNorm = innerMinRx + ringProgress * (0.43 - innerMinRx);
+                const baseRyNorm = innerMinRy + ringProgress * (0.39 - innerMinRy);
+                const countInRing = Math.max(1, bucket.length);
+
+                bucket.forEach(({ item, globalIdx }, bIdx) => {
+                    const seed1 = hashString(item.id + '-s1');
+                    const seed2 = hashString(item.id + '-s2');
+                    const seed3 = hashString(item.id + '-s3');
+
+                    const angleStep = (Math.PI * 2) / countInRing;
+                    const jitterAngle = (seed1 - 0.5) * angleStep * 0.36;
+                    const baseAngle = bIdx * angleStep + rIdx * 0.65 + jitterAngle;
+
+                    const rxNorm = clamp(baseRxNorm + (seed2 - 0.5) * 0.035, innerMinRx, 0.44);
+                    const ryNorm = clamp(baseRyNorm + (seed3 - 0.5) * 0.035, innerMinRy, 0.41);
+                    const tiltDeg = (seed3 - 0.5) * 24;
+                    const ringSpeed = (1.0 - ringProgress * 0.26) + (seed2 - 0.5) * 0.05;
+
+                    const freePos = ensureFreeformPosition(item.id, globalIdx, total);
+
+                    const nodeEl = document.createElement('div');
+                    nodeEl.className = `stage-photo-node ${state.stageMode === 'freeform' ? 'is-freeform' : ''}`;
+                    nodeEl.dataset.memoryId = item.id;
+                    nodeEl.innerHTML = buildFramedCardHTML(item, { includeStageHud: true });
+
+                    nodeEl.addEventListener('mouseenter', () => { state.hoveredNodeId = item.id; });
+                    nodeEl.addEventListener('mouseleave', () => {
+                        if (state.hoveredNodeId === item.id) state.hoveredNodeId = null;
+                    });
+
+                    stage.appendChild(nodeEl);
+
+                    entries.push({
+                        id: item.id,
+                        item,
+                        el: nodeEl,
+                        rxNorm,
+                        ryNorm,
+                        baseAngle,
+                        frozenTheta: null,
+                        ringSpeed,
+                        tiltDeg,
+                        freePos,
+                        bobPhase: seed1 * Math.PI * 2
+                    });
+                });
+            });
+
+            state.stageEntries = entries;
+            positionStageNodes(performance.now() / 1000);
+            renderMobileFriendsFeed(items);
+            renderAlbumModalGrid(items);
+            if (state.stageMode === 'cinema') {
+                renderCinemaSpotlightSlide();
+            }
+        }
+
+        function positionStageNodes(timeSec) {
+            if (state.stageEntries.length === 0) return;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const densityScale = computeBaseViewportDensityScale(state.stageEntries.length);
+
+            for (let i = 0; i < state.stageEntries.length; i++) {
+                const entry = state.stageEntries[i];
+                const effectiveItem = getEffectiveItem(entry.item);
+                const cardCustomScale = effectiveItem.customScale;
+                const isHoveredOrDragging = (state.hoveredNodeId === entry.id) || (state.activeDragState && state.activeDragState.id === entry.id);
+
+                let x = 0;
+                let y = 0;
+                let depthScale = 1.0;
+                let zIdx = 22;
+
+                if (state.stageMode === 'freeform') {
+                    x = entry.freePos.xNorm * vw;
+                    y = entry.freePos.yNorm * vh;
+                    zIdx = 20 + (i % 15);
+                } else {
+                    // Orbit Galaxy Mode — gently pause individual card motion while hovered/resized!
+                    let theta;
+                    if (isHoveredOrDragging) {
+                        if (entry.frozenTheta === null) {
+                            entry.frozenTheta = entry.baseAngle + state.globalOrbitAngle * entry.ringSpeed;
+                        }
+                        theta = entry.frozenTheta;
+                    } else {
+                        if (entry.frozenTheta !== null) {
+                            // Resume smoothly from frozen spot without jumping
+                            entry.baseAngle = entry.frozenTheta - state.globalOrbitAngle * entry.ringSpeed;
+                            entry.frozenTheta = null;
+                        }
+                        theta = entry.baseAngle + state.globalOrbitAngle * entry.ringSpeed;
+                    }
+
+                    const cosT = Math.cos(theta);
+                    const sinT = Math.sin(theta);
+                    const bobY = isHoveredOrDragging ? 0 : Math.sin(timeSec * 1.45 + entry.bobPhase) * 5.5;
+
+                    x = cosT * (entry.rxNorm * vw);
+                    y = sinT * (entry.ryNorm * vh) + bobY;
+                    depthScale = 1 + sinT * 0.055;
+                    zIdx = 20 + Math.round((sinT + 1) * 9);
+                }
+
+                const finalScale = densityScale * state.globalPhotoScale * cardCustomScale * depthScale;
+                const rot = isHoveredOrDragging ? entry.tiltDeg * 0.25 : entry.tiltDeg;
+
+                if (!isHoveredOrDragging) {
+                    entry.el.style.zIndex = String(zIdx);
+                }
+                entry.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${rot.toFixed(1)}deg) scale(${finalScale.toFixed(3)})`;
+            }
+        }
+
+        function mainAnimationLoop(now) {
+            const dt = Math.min(0.05, (now - state.lastFrameTime) / 1000);
+            state.lastFrameTime = now;
+
+            if (state.viewMode === 'wall' && state.stageMode !== 'cinema') {
+                if (state.stageMode === 'galaxy' && state.isOrbitPlaying) {
+                    const mult = SPEED_PRESETS[state.speedPresetIndex].mult;
+                    state.globalOrbitAngle += dt * 0.105 * mult;
+                }
+                positionStageNodes(now / 1000);
+            }
+            requestAnimationFrame(mainAnimationLoop);
+        }
+
+        // =====================================================================
+        // 8. INDIVIDUAL & GLOBAL PHOTO RESIZING + FREEFORM DRAG ENGINE
+        // =====================================================================
+        async function updateIndividualCardScale(memoryId, newScale, persistCloud = false) {
+            const clamped = clamp(Math.round(newScale * 100) / 100, 0.55, 2.60);
+            state.localScaleOverrides.set(memoryId, clamped);
+
+            // Update readout label immediately in DOM without full rebuild
+            const entry = state.stageEntries.find(e => e.id === memoryId);
+            if (entry) {
+                entry.item.customScale = clamped;
+                const readout = entry.el.querySelector('.node-scale-readout');
+                if (readout) readout.textContent = Math.round(clamped * 100) + '%';
+            }
+
+            positionStageNodes(performance.now() / 1000);
+
+            if (persistCloud && state.isCloudReady && state.user && !memoryId.startsWith('demo-') && !memoryId.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories', memoryId), {
+                        customScale: clamped
+                    });
+                } catch (err) {
+                    console.warn("Scale cloud persist note:", err);
+                }
+            }
+        }
+
+        async function updateIndividualCardStyle(memoryId, patch) {
+            const existing = state.localStyleOverrides.get(memoryId) || {};
+            const merged = { ...existing, ...patch };
+            state.localStyleOverrides.set(memoryId, merged);
+
+            rebuildStageNodes();
+
+            if (state.isCloudReady && state.user && !memoryId.startsWith('demo-') && !memoryId.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories', memoryId), patch);
+                } catch (err) {
+                    console.warn("Style cloud persist note:", err);
+                }
+            }
+        }
+
+        function setGlobalScale(pct) {
+            const clampedPct = clamp(Math.round(pct), 50, 200);
+            state.globalPhotoScale = clampedPct / 100;
+            document.getElementById('sliderGlobalScale').value = String(clampedPct);
+            document.getElementById('btnGlobalZoomReset').textContent = `${clampedPct}%`;
+            positionStageNodes(performance.now() / 1000);
+        }
+
+        // =====================================================================
+        // 9. CINEMA 3D SPOTLIGHT MODE (`Тайзны Слайд`)
+        // =====================================================================
+        function renderCinemaSpotlightSlide() {
+            const viewport = document.getElementById('cinemaSlideViewport');
+            const counter = document.getElementById('cinemaCounterLabel');
+            const items = getActiveMemoriesList();
+            if (items.length === 0) {
+                viewport.innerHTML = `<div class="gala-glass rounded-3xl p-10 text-center text-amber-200 font-bold">Дурсамж хүлээж байна...</div>`;
+                counter.textContent = '0 / 0';
+                return;
+            }
+
+            state.cinemaIndex = ((state.cinemaIndex % items.length) + items.length) % items.length;
+            const item = items[state.cinemaIndex];
+            counter.textContent = `${state.cinemaIndex + 1} / ${items.length}`;
+
+            const letterTrim = (item.letter || '').trim();
+            const authorSafe = escapeHtml(item.author || 'МХЗ Гишүүн');
+            const branchSafe = escapeHtml(item.branch || 'Монголын Хүүхдийн Зөвлөл');
+
+            viewport.innerHTML = `
+                <div class="cinema-slide-enter gala-glass rounded-[2.4rem] p-6 sm:p-10 border-2 border-amber-300/80 shadow-[0_30px_90px_rgba(0,0,0,0.9)] flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-12">
+                    <div class="shrink-0 transform scale-110 sm:scale-125 my-4">
+                        ${buildFramedCardHTML(item, { includeStageHud: false })}
+                    </div>
+                    <div class="flex-1 text-center md:text-left max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/50 text-amber-200 text-xs font-extrabold uppercase tracking-widest mb-3">
+                            <span>✨ ${escapeHtml(STYLE_LABELS[item.frameStyle] || 'Гоёлын жааз')}</span>
+                            <span>•</span>
+                            <span>${escapeHtml(SHAPE_LABELS[item.shape] || 'Дурсамж')}</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold gala-gold-shimmer leading-tight">${authorSafe}</h2>
+                        <p class="text-sm sm:text-base font-extrabold text-sky-300 mt-1">${branchSafe}</p>
+
+                        ${letterTrim ? `
+                            <div class="mt-5 p-5 sm:p-6 rounded-2xl parchment-stationery border-2 border-amber-300">
+                                <p class="font-hand text-2xl sm:text-4xl text-[#0f2963] leading-snug">
+                                    “${escapeHtml(letterTrim)}”
+                                </p>
+                            </div>
+                        ` : `
+                            <p class="mt-5 font-serif italic text-xl sm:text-2xl text-amber-100/85">
+                                “Шинэ оны халуун дулаан дурсамжийг хамтдаа бүтээлцэж буй МХЗ-ийн андууддаа баярын мэнд хүргэе!” 🎄✨
+                            </p>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        setInterval(() => {
+            if (state.viewMode === 'wall' && state.stageMode === 'cinema' && state.cinemaPlaying) {
+                state.cinemaIndex++;
+                renderCinemaSpotlightSlide();
+            }
+        }, 6000);
+
+        // =====================================================================
+        // 10. GRAND GALA LIGHTBOX MODAL (WITH HOST LIVE FRAME & SIZE EDITOR!)
+        // =====================================================================
+        function buildGalaStationeryModalHTML(rawItem, bannerTitle = '', allowHostEdit = true) {
+            const item = getEffectiveItem(rawItem);
+            const authorSafe = escapeHtml(item.author || 'МХЗ Гишүүн');
+            const branchSafe = escapeHtml(item.branch || 'Монголын Хүүхдийн Зөвлөл');
+            const letterTrim = (item.letter || '').trim();
+            const hasLetter = letterTrim.length > 0;
+            const fallbackSeed = Math.floor(hashString(item.id || authorSafe) * 6);
+            const photoUrl = item.photoUrl || buildIllustratedHolidaySvg(fallbackSeed);
+            const isLiked = state.likedIds.has(item.id);
+            const likesCount = Number(item.likes || 0);
+            const scalePct = Math.round(item.customScale * 100);
+
+            const deleteBtnHtml = state.moderationMode ? `
+                <button data-delete-id="${item.id}" class="btn-mod-delete px-3 py-1.5 rounded-full bg-[#e31f26] hover:brightness-110 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-trash-can"></i> Устгах
+                </button>
+            ` : '';
+
+            const hostCustomizerBar = allowHostEdit ? `
+                <div class="bg-[#05102b]/95 border-t border-amber-300/30 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <!-- Quick Frame Finish Switcher -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-amber-200 font-extrabold mr-1">🎨 Жааз:</span>
+                        ${ALL_STYLES.map(st => `
+                            <button type="button" data-edit-style="${st}" data-edit-id="${item.id}" class="btn-modal-fstyle px-2.5 py-1 rounded-lg font-bold border transition ${item.frameStyle === st ? 'bg-amber-400 text-slate-950 border-white font-extrabold scale-105' : 'bg-white/10 text-sky-100 border-white/15 hover:bg-white/20'}">
+                                ${STYLE_LABELS[st].split(' ')[0]}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Quick Shape & Size Editor -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <select data-edit-shape-id="${item.id}" class="select-modal-shape px-2.5 py-1 rounded-lg bg-[#0d2459] border border-amber-300/50 text-amber-200 font-extrabold outline-none">
+                            ${ALL_SHAPES.map(sh => `<option value="${sh}" ${item.shape === sh ? 'selected' : ''}>🖼️ ${SHAPE_LABELS[sh]}</option>`).join('')}
+                        </select>
+
+                        <div class="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-lg border border-white/15">
+                            <span class="text-sky-200 font-bold">📐</span>
+                            <button type="button" data-modal-scale-step="-0.2" data-edit-id="${item.id}" class="btn-modal-scale w-5 h-5 rounded bg-white/15 hover:bg-white/30 text-white font-black">−</button>
+                            <span id="modalScaleReadout" class="font-mono font-extrabold text-amber-300 min-w-[42px] text-center">${scalePct}%</span>
+                            <button type="button" data-modal-scale-step="0.2" data-edit-id="${item.id}" class="btn-modal-scale w-5 h-5 rounded bg-white/15 hover:bg-white/30 text-white font-black">+</button>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="gala-glass rounded-[2rem] overflow-hidden border-2 border-amber-300 shadow-[0_28px_95px_rgba(0,0,0,0.95)]">
+                    ${bannerTitle ? `
+                        <div class="bg-gradient-to-r from-[#17479e] via-[#e31f26] to-[#f58220] py-2.5 px-4 text-center border-b border-amber-300/60">
+                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white">
+                                ${bannerTitle}
+                            </span>
+                        </div>
+                    ` : '<div class="mhz-brand-bar h-2.5 w-full"></div>'}
+
+                    <div class="grid grid-cols-1 ${hasLetter ? 'md:grid-cols-12' : ''} bg-gradient-to-br from-[#061330] via-[#0d2761] to-[#260920]">
+                        <!-- Framed Photo Display Side -->
+                        <div class="${hasLetter ? 'md:col-span-7' : ''} bg-black/65 relative flex flex-col items-center justify-center p-5 min-h-[280px] max-h-[62vh] overflow-hidden">
+                            <img src="${photoUrl}" alt="${authorSafe}" onerror="window.__mhzGalaFallback(this, ${fallbackSeed})" class="max-h-[52vh] w-auto object-contain rounded-2xl border-2 border-amber-300/65 shadow-2xl">
+                            <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-amber-200">
+                                <span>${item.sticker !== 'none' ? escapeHtml(item.sticker) : '✨'}</span>
+                                <span>${escapeHtml(SHAPE_LABELS[item.shape])} • ${escapeHtml(STYLE_LABELS[item.frameStyle])}</span>
+                            </div>
+                        </div>
+
+                        ${hasLetter ? `
+                            <div class="md:col-span-5 p-6 sm:p-7 parchment-stationery flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#17479e]/15">
+                                        <div class="flex items-center gap-2">
+                                            <svg class="h-5 w-auto block" viewBox="0 0 176 66"><use href="#mhz-official-mark"></use></svg>
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#17479e]">Шинэ жилийн захиа</span>
+                                        </div>
+                                        <span class="text-xl">🎄💌</span>
+                                    </div>
+                                    <p class="font-hand text-2xl sm:text-[28px] text-[#0f2963] leading-relaxed whitespace-pre-line">
+                                        “${escapeHtml(letterTrim)}”
+                                    </p>
+                                </div>
+
+                                <div class="pt-4 mt-5 border-t border-[#17479e]/15 flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <p class="text-base font-extrabold text-[#17479e] truncate">${authorSafe}</p>
+                                        <p class="text-xs font-bold text-[#e31f26] truncate">${branchSafe}</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        ${deleteBtnHtml}
+                                        <button data-like-id="${item.id}" class="btn-like-memory px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 shadow transition ${isLiked ? 'bg-[#e31f26] text-white' : 'bg-[#17479e]/10 hover:bg-[#17479e]/20 text-[#17479e]'}">
+                                            <i class="fa-solid fa-heart text-[#e31f26] ${isLiked ? '!text-white' : ''}"></i>
+                                            <span>${likesCount}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="p-4 sm:p-5 flex items-center justify-between gap-3 border-t border-amber-300/25">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="mhz-logo-pill px-2.5 py-1.5 shrink-0">
+                                        <svg class="h-5 w-auto block" viewBox="0 0 176 66"><use href="#mhz-official-mark"></use></svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-base font-extrabold text-white truncate">${authorSafe}</h4>
+                                        <p class="text-xs font-bold text-amber-200/90 truncate">${branchSafe}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    ${deleteBtnHtml}
+                                    <button data-like-id="${item.id}" class="btn-like-memory px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 border border-amber-300/50 ${isLiked ? 'bg-[#e31f26] text-white' : 'bg-white/10 hover:bg-white/20 text-amber-200'}">
+                                        <i class="fa-solid fa-heart text-[#e31f26] ${isLiked ? '!text-white' : ''}"></i>
+                                        <span>${likesCount}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `}
+                    </div>
+
+                    ${hostCustomizerBar}
+                </div>
+            `;
+        }
+
+        function openGalaLightbox(memoryId) {
+            const items = getActiveMemoriesList();
+            const found = items.find(m => m.id === memoryId);
+            if (!found) return;
+            state.activeLightboxId = memoryId;
+            document.getElementById('galaLightboxBody').innerHTML = buildGalaStationeryModalHTML(found, '', true);
+            document.getElementById('galaLightboxModal').classList.remove('hidden');
+        }
+
+        let arrivalTimeout = null;
+        function triggerNewArrivalCelebration(item) {
+            if (state.viewMode !== 'wall') return;
+            if (arrivalTimeout) clearTimeout(arrivalTimeout);
+
+            const overlay = document.getElementById('arrivalSpotlightOverlay');
+            const content = document.getElementById('arrivalSpotlightContent');
+            content.innerHTML = `<div class="arrival-spotlight-anim">${buildGalaStationeryModalHTML(item, '✨ ШИНЭ ДУРСАМЖ НЭМЭГДЛЭЭ! 🎉', false)}</div>`;
+            overlay.classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 110,
+                    spread: 95,
+                    origin: { y: 0.55 },
+                    colors: ['#fde047', '#f58220', '#e31f26', '#0db14b', '#17479e', '#2b93d1', '#a3238e']
+                });
+            }
+
+            arrivalTimeout = setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 4600);
+        }
+
+        // =====================================================================
+        // 11. CLIENT-SIDE PHOTO COMPRESSION (MAX 800px, JPEG 0.78 ~75–105KB)
+        // =====================================================================
+        function compressKidPhoto(file, maxDim = 800, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxDim) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else if (h >= w && h > maxDim) {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#040d24';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        if (dataUrl.length > 240000) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+                        }
+                        resolve({ dataUrl });
+                    };
+                    img.onerror = () => reject(new Error('Зураг уншихад алдаа гарлаа'));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error('Файл уншихад алдаа гарлаа'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =====================================================================
+        // 12. MOBILE LIVE FRAME STUDIO PREVIEW, FEED & ALBUM RENDERERS
+        // =====================================================================
+        function updateLiveStudioPreview() {
+            const stage = document.getElementById('liveStudioPreviewStage');
+            const badge = document.getElementById('previewBadgeInfo');
+            if (!stage) return;
+
+            const mockItem = {
+                id: 'studio-live-preview',
+                author: document.getElementById('inputKidName').value.trim() || 'Таны нэр',
+                branch: document.getElementById('inputKidBranch').value || 'Үндэсний МХЗ',
+                letter: document.getElementById('inputKidLetter').value.trim(),
+                shape: state.formShape,
+                frameStyle: state.formStyle,
+                sticker: state.formSticker,
+                customScale: state.formScale,
+                photoUrl: state.formPhotoUrl,
+                likes: 1
+            };
+
+            const sizeName = state.formScale <= 0.8 ? 'S' : state.formScale <= 1.05 ? 'M' : state.formScale <= 1.3 ? 'L' : 'XL';
+            badge.textContent = `${SHAPE_LABELS[state.formShape]} • ${STYLE_LABELS[state.formStyle]} • ${sizeName}`;
+
+            // Scale preview gently so XL previews still fit mobile screen nicely
+            const previewVisualScale = clamp(0.84 + (state.formScale - 1.0) * 0.28, 0.72, 1.06);
+            stage.innerHTML = `
+                <div style="transform: rotate(-2deg) scale(${previewVisualScale.toFixed(2)}); transition: transform 0.25s ease;">
+                    ${buildFramedCardHTML(mockItem, { includeStageHud: false })}
+                </div>
+            `;
+        }
+
+        function renderMobileFriendsFeed(items) {
+            const container = document.getElementById('mobGalleryList');
+            if (!container) return;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full gala-glass rounded-2xl p-8 text-center text-amber-200 font-bold">
+                        🎁 Одоогоор дурсамж ороогүй байна. Анхны дурсамжийг илгээгээрэй!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div data-feed-open="${item.id}" class="gala-glass rounded-3xl p-4 flex flex-col items-center cursor-pointer hover:border-amber-300 transition">
+                    <div class="my-2 transform scale-95">
+                        ${buildFramedCardHTML(item, { includeStageHud: false })}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAlbumModalGrid(items) {
+            const grid = document.getElementById('albumGridContainer');
+            if (!grid) return;
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-sky-200 font-bold">Дурсамж алга байна.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(raw => {
+                const item = getEffectiveItem(raw);
+                const authorSafe = escapeHtml(item.author || 'МХЗ Гишүүн');
+                const branchSafe = escapeHtml(item.branch || '');
+                const fallbackSeed = Math.floor(hashString(item.id || authorSafe) * 6);
+                const photoUrl = item.photoUrl || buildIllustratedHolidaySvg(fallbackSeed);
+                const pct = Math.round(item.customScale * 100);
+
+                return `
+                    <div class="rounded-2xl bg-black/45 border border-white/15 overflow-hidden flex flex-col">
+                        <div data-album-open="${item.id}" class="relative h-36 bg-black cursor-pointer group overflow-hidden">
+                            <img src="${photoUrl}" alt="${authorSafe}" loading="lazy" onerror="window.__mhzGalaFallback(this, ${fallbackSeed})" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 text-amber-200 text-[10px] font-extrabold border border-amber-300/40">
+                                ${escapeHtml(SHAPE_LABELS[item.shape])} • ${pct}%
+                            </span>
+                            ${(item.letter || '').trim() ? `<span class="absolute top-2 right-2 text-sm">💌</span>` : ''}
+                        </div>
+                        <div class="p-2.5 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-white truncate">${authorSafe}</p>
+                                <p class="text-[10px] text-sky-200/80 truncate">${branchSafe}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-album-step="-0.2" data-target-id="${item.id}" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/25 text-white text-xs font-black" title="Жижигрүүлэх">−</button>
+                                <button type="button" data-album-step="0.2" data-target-id="${item.id}" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/25 text-white text-xs font-black" title="Томруулах">+</button>
+                                ${state.moderationMode ? `
+                                    <button type="button" data-delete-id="${item.id}" class="w-6 h-6 rounded-lg bg-[#e31f26] hover:brightness-110 text-white text-xs flex items-center justify-center" title="Устгах">
+                                        <i class="fa-solid fa-trash-can text-[10px]"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPresetSceneStrip() {
+            const strip = document.getElementById('presetSceneStrip');
+            if (!strip) return;
+            strip.innerHTML = BUILTIN_HOLIDAY_SCENES.map((sc, idx) => `
+                <button type="button" data-preset-idx="${idx}" class="preset-scene-btn rounded-xl overflow-hidden border-2 border-white/20 hover:border-amber-300 aspect-[4/3] relative group transition" title="${escapeHtml(sc.label)}">
+                    <img src="${sc.url}" alt="${escapeHtml(sc.label)}" class="w-full h-full object-cover group-hover:scale-110 transition">
+                </button>
+            `).join('');
+        }
+
+        // =====================================================================
+        // 13. LIKES & MODERATION DELETE HANDLERS
+        // =====================================================================
+        async function handleLikeMemory(memoryId) {
+            if (!memoryId || state.likedIds.has(memoryId)) return;
+            state.likedIds.add(memoryId);
+
+            const bumpLocal = (arr) => {
+                const found = arr.find(m => m.id === memoryId);
+                if (found) found.likes = Number(found.likes || 0) + 1;
+            };
+            bumpLocal(DEMO_GALA_MEMORIES);
+            bumpLocal(state.localUploadedMemories);
+            bumpLocal(state.cloudMemories);
+
+            rebuildStageNodes();
+
+            if (state.activeLightboxId === memoryId && !document.getElementById('galaLightboxModal').classList.contains('hidden')) {
+                openGalaLightbox(memoryId);
+            }
+
+            if (state.isCloudReady && state.user && !memoryId.startsWith('demo-') && !memoryId.startsWith('local-')) {
+                try {
+                    await updateDoc(doc(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories', memoryId), {
+                        likes: increment(1)
+                    });
+                } catch (err) {
+                    console.warn("Like cloud update note:", err);
+                }
+            }
+        }
+
+        async function handleDeleteMemory(memoryId) {
+            if (!memoryId) return;
+
+            const demoIdx = DEMO_GALA_MEMORIES.findIndex(m => m.id === memoryId);
+            if (demoIdx !== -1) DEMO_GALA_MEMORIES.splice(demoIdx, 1);
+
+            state.localUploadedMemories = state.localUploadedMemories.filter(m => m.id !== memoryId);
+            state.cloudMemories = state.cloudMemories.filter(m => m.id !== memoryId);
+
+            if (state.isCloudReady && state.user && !memoryId.startsWith('demo-') && !memoryId.startsWith('local-')) {
+                try {
+                    await deleteDoc(doc(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories', memoryId));
+                } catch (err) {
+                    console.warn("Delete cloud note:", err);
+                }
+            }
+
+            document.getElementById('galaLightboxModal').classList.add('hidden');
+            rebuildStageNodes();
+            showToast('🗑️ Дурсамжийг самбараас хаслаа');
+        }
+
+        // =====================================================================
+        // 14. VIEW & STAGE MODE SWITCHERS
+        // =====================================================================
+        function applyAppViewMode() {
+            const bigScreen = document.getElementById('bigScreenView');
+            const mobView = document.getElementById('mobileSubmitView');
+            const emoji = document.getElementById('switchModeEmoji');
+            const label = document.getElementById('switchModeText');
+
+            if (state.viewMode === 'submit') {
+                bigScreen.classList.add('hidden');
+                mobView.classList.remove('hidden');
+                emoji.textContent = '🖥️';
+                label.textContent = 'Том дэлгэц (LED)';
+                updateLiveStudioPreview();
+            } else {
+                mobView.classList.add('hidden');
+                bigScreen.classList.remove('hidden');
+                emoji.textContent = '📱';
+                label.textContent = 'Зочны утас (QR)';
+                rebuildStageNodes();
+            }
+        }
+
+        function setStageMode(newMode) {
+            state.stageMode = newMode;
+
+            document.querySelectorAll('.stage-mode-btn').forEach(btn => {
+                const active = btn.dataset.stageMode === newMode;
+                btn.className = active
+                    ? 'stage-mode-btn px-2.5 py-1.5 rounded-lg font-extrabold bg-gradient-to-r from-[#17479e] to-[#2b93d1] text-white border border-amber-300/60 shadow flex items-center gap-1.5 transition'
+                    : 'stage-mode-btn px-2.5 py-1.5 rounded-lg font-bold text-sky-100/80 hover:text-white flex items-center gap-1.5 transition';
+            });
+
+            const galaxyWrap = document.getElementById('galaxyAndFreeformWrap');
+            const cinemaWrap = document.getElementById('cinemaStageWrap');
+            const orbitGuides = document.getElementById('orbitGuideRings');
+            const galaxyControls = document.getElementById('galaxyOnlyControls');
+            const rescatterBtn = document.getElementById('btnRescatterFreeform');
+            const scaleWrap = document.getElementById('globalScaleControlWrap');
+            const hubBtn = document.getElementById('btnToggleCenterHub');
+            const hintPill = document.getElementById('hostResizeHintPill');
+
+            if (newMode === 'cinema') {
+                galaxyWrap.classList.add('hidden');
+                cinemaWrap.classList.remove('hidden');
+                cinemaWrap.classList.add('flex');
+                galaxyControls.classList.add('hidden');
+                rescatterBtn.classList.add('hidden');
+                rescatterBtn.classList.remove('flex');
+                scaleWrap.classList.add('hidden');
+                hubBtn.classList.add('hidden');
+                renderCinemaSpotlightSlide();
+            } else {
+                cinemaWrap.classList.add('hidden');
+                cinemaWrap.classList.remove('flex');
+                galaxyWrap.classList.remove('hidden');
+                scaleWrap.classList.remove('hidden');
+                hubBtn.classList.remove('hidden');
+
+                if (newMode === 'freeform') {
+                    orbitGuides.classList.add('hidden');
+                    galaxyControls.classList.add('hidden');
+                    rescatterBtn.classList.remove('hidden');
+                    rescatterBtn.classList.add('flex');
+                    if (hintPill) {
+                        hintPill.innerHTML = `<span>🎨 Зургуудыг <b>чирж хүссэн газраа байрлуулна</b>, мөн <b>[− / +]</b>, <b>scroll</b> эсвэл <b>↘</b> сумаар томруулж жижигрүүлнэ</span>`;
+                    }
+                } else {
+                    orbitGuides.classList.remove('hidden');
+                    galaxyControls.classList.remove('hidden');
+                    rescatterBtn.classList.add('hidden');
+                    rescatterBtn.classList.remove('flex');
+                    if (hintPill) {
+                        hintPill.innerHTML = `<span>💡 Зураг дээр заагаад <b>[− / +]</b>, хулганы <b>дугуй (scroll)</b> эсвэл булангийн <b>↘</b> сумаар томруулж жижигрүүлээрэй</span>`;
+                    }
+                }
+
+                rebuildStageNodes();
+            }
+        }
+
+        // =====================================================================
+        // 15. 60FPS SNOWFALL & GOLDEN CHAMPAGNE BOKEH STARDUST CANVAS
+        // =====================================================================
+        function initSnowAndBokehCanvas() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = (canvas.width = window.innerWidth);
+            let h = (canvas.height = window.innerHeight);
+
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: 68 }, (_, i) => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: i % 5 === 0 ? 3.2 + Math.random() * 4.5 : 1.1 + Math.random() * 2.4,
+                vy: 0.35 + Math.random() * 0.9,
+                vx: (Math.random() - 0.5) * 0.45,
+                phase: Math.random() * Math.PI * 2,
+                isGold: i % 4 === 0
+            }));
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.phase += 0.015;
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.phase) * 0.28;
+
+                    if (p.y > h + 12) { p.y = -10; p.x = Math.random() * w; }
+                    if (p.x > w + 12) p.x = -10;
+                    if (p.x < -12) p.x = w + 10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    if (p.isGold) {
+                        ctx.fillStyle = `rgba(253, 224, 71, ${(0.22 + Math.sin(p.phase) * 0.12).toFixed(2)})`;
+                    } else {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${(0.42 + Math.sin(p.phase) * 0.18).toFixed(2)})`;
+                    }
+                    ctx.fill();
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            requestAnimationFrame(drawParticles);
+        }
+
+        // =====================================================================
+        // 16. FIREBASE REALTIME CLOUD SYNC + LOCAL BROADCAST FALLBACK
+        // =====================================================================
+        async function initFirebaseSync() {
+            if (syncChannel) {
+                syncChannel.onmessage = (ev) => {
+                    if (ev.data && ev.data.type === 'NEW_LOCAL_MEMORY' && ev.data.memory) {
+                        const incoming = ev.data.memory;
+                        if (!state.localUploadedMemories.some(m => m.id === incoming.id)) {
+                            state.localUploadedMemories.unshift(incoming);
+                            rebuildStageNodes();
+                            triggerNewArrivalCelebration(incoming);
+                        }
+                    }
+                };
+            }
+
+            if (!firebaseConfig) return;
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                state.db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                state.user = auth.currentUser;
+                state.isCloudReady = Boolean(state.user);
+                if (!state.isCloudReady) return;
+
+                const syncBadge = document.getElementById('vercelSyncBadge');
+                if (syncBadge) {
+                    syncBadge.className = 'px-3 py-1.5 rounded-lg bg-[#0db14b]/20 border border-[#0db14b]/60 text-emerald-200 font-extrabold text-[11px] shrink-0';
+                    syncBadge.textContent = '🟢 mkhz-shine-jil холболт ИДЭВХТЭЙ (50+ утас)';
+                }
+
+                const colRef = collection(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories');
+                onSnapshot(colRef, (snapshot) => {
+                    const docs = [];
+                    let newestArrival = null;
+
+                    snapshot.forEach((docSnap) => {
+                        const data = { id: docSnap.id, ...docSnap.data() };
+                        docs.push(data);
+                        if (state.initialCloudLoaded && !state.knownCloudIds.has(docSnap.id)) {
+                            newestArrival = data;
+                        }
+                        state.knownCloudIds.add(docSnap.id);
+                    });
+
+                    state.cloudMemories = docs;
+                    state.initialCloudLoaded = true;
+                    rebuildStageNodes();
+
+                    if (newestArrival) {
+                        triggerNewArrivalCelebration(newestArrival);
+                    }
+                }, (err) => {
+                    console.warn("Firestore realtime listener warning:", err);
+                    if (syncBadge) {
+                        syncBadge.className = 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-300/60 text-amber-200 font-bold text-[11px] shrink-0';
+                        syncBadge.textContent = '🟠 Firebase → Firestore Database (Test mode) асаана уу';
+                    }
+                });
+            } catch (err) {
+                console.warn("Firebase offline fallback mode active:", err);
+                const syncBadge = document.getElementById('vercelSyncBadge');
+                if (syncBadge) {
+                    syncBadge.className = 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-300/60 text-amber-200 font-bold text-[11px] shrink-0';
+                    syncBadge.textContent = '🟠 Firebase → Security → Authentication → Anonymous асаана уу';
+                }
+            }
+        }
+
+        // =====================================================================
+        // 17. WIRE UP ALL STAGE, RESIZE, DRAG & MOBILE STUDIO EVENT LISTENERS
+        // =====================================================================
+        function bindAllEventListeners() {
+            // App View Switcher (Big Screen <-> Mobile QR Studio)
+            document.getElementById('btnSwitchAppMode').addEventListener('click', () => {
+                state.viewMode = state.viewMode === 'wall' ? 'submit' : 'wall';
+                applyAppViewMode();
+            });
+
+            // 3 Stage Modes Switcher
+            document.querySelectorAll('.stage-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => setStageMode(btn.dataset.stageMode));
+            });
+
+            // Global Scale Slider & +/- Buttons
+            document.getElementById('sliderGlobalScale').addEventListener('input', (e) => {
+                setGlobalScale(Number(e.target.value));
+            });
+            document.getElementById('btnGlobalZoomOut').addEventListener('click', () => {
+                setGlobalScale(Math.round(state.globalPhotoScale * 100) - 15);
+            });
+            document.getElementById('btnGlobalZoomIn').addEventListener('click', () => {
+                setGlobalScale(Math.round(state.globalPhotoScale * 100) + 15);
+            });
+            document.getElementById('btnGlobalZoomReset').addEventListener('click', () => {
+                setGlobalScale(100);
+            });
+
+            // Orbit Play/Pause & Speed
+            document.getElementById('btnPlayPauseOrbit').addEventListener('click', () => {
+                state.isOrbitPlaying = !state.isOrbitPlaying;
+                document.getElementById('orbitPlayIcon').className = state.isOrbitPlaying
+                    ? 'fa-solid fa-pause text-[10px]'
+                    : 'fa-solid fa-play text-[10px]';
+                document.getElementById('orbitPlayText').textContent = state.isOrbitPlaying ? 'Зогсоох' : 'Эргүүлэх';
+            });
+
+            document.getElementById('btnCycleSpeed').addEventListener('click', () => {
+                state.speedPresetIndex = (state.speedPresetIndex + 1) % SPEED_PRESETS.length;
+                document.getElementById('speedCycleText').textContent = SPEED_PRESETS[state.speedPresetIndex].label;
+            });
+
+            // Freeform Rescatter
+            document.getElementById('btnRescatterFreeform').addEventListener('click', () => {
+                state.freeformPositions.clear();
+                const items = getActiveMemoriesList();
+                items.forEach((it) => {
+                    const rx = clamp((Math.random() - 0.5) * 0.80, -0.42, 0.42);
+                    const ry = clamp((Math.random() - 0.5) * 0.72 + 0.02, -0.36, 0.38);
+                    state.freeformPositions.set(it.id, { xNorm: rx, yNorm: ry });
+                });
+                rebuildStageNodes();
+                showToast('✨ Зургуудыг шинээр гоёмсог тараан байрлууллаа');
+            });
+
+            // Center Gala Emblem Toggle (Full -> Compact -> Hidden)
+            document.getElementById('btnToggleCenterHub').addEventListener('click', () => {
+                const nextMap = { full: 'compact', compact: 'hidden', hidden: 'full' };
+                state.centerHubState = nextMap[state.centerHubState];
+
+                const emblem = document.getElementById('centerGalaEmblem');
+                const details = document.getElementById('centerEmblemDetails');
+                if (state.centerHubState === 'full') {
+                    emblem.classList.remove('opacity-0', 'pointer-events-none', 'scale-75');
+                    details.classList.remove('hidden');
+                    showToast('👑 Төвийн сүлд: Бүтэн');
+                } else if (state.centerHubState === 'compact') {
+                    emblem.classList.remove('opacity-0', 'pointer-events-none', 'scale-75');
+                    details.classList.add('hidden');
+                    showToast('👑 Төвийн сүлд: Жижиг');
+                } else {
+                    emblem.classList.add('opacity-0', 'pointer-events-none', 'scale-75');
+                    showToast('👑 Төвийн сүлд нуугдлаа — Зургийн талбай тэллээ');
+                }
+                rebuildStageNodes();
+            });
+
+            // Fullscreen & Collapse HUD
+            document.getElementById('btnFullscreen').addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen?.();
+                    document.getElementById('fullscreenIcon').className = 'fa-solid fa-compress';
+                } else {
+                    document.exitFullscreen?.();
+                    document.getElementById('fullscreenIcon').className = 'fa-solid fa-expand';
+                }
+            });
+
+            document.getElementById('btnCollapseHud').addEventListener('click', () => {
+                document.getElementById('stageTopHeader').classList.add('opacity-0', 'pointer-events-none', '-translate-y-6');
+                document.getElementById('hostResizeHintPill')?.classList.add('hidden');
+                const restore = document.getElementById('btnRestoreHud');
+                restore.classList.remove('hidden');
+                restore.classList.add('flex');
+            });
+
+            document.getElementById('btnRestoreHud').addEventListener('click', () => {
+                document.getElementById('stageTopHeader').classList.remove('opacity-0', 'pointer-events-none', '-translate-y-6');
+                document.getElementById('hostResizeHintPill')?.classList.remove('hidden');
+                const restore = document.getElementById('btnRestoreHud');
+                restore.classList.add('hidden');
+                restore.classList.remove('flex');
+            });
+
+            // Cinema Controls
+            document.getElementById('btnCinemaPrev').addEventListener('click', () => {
+                state.cinemaIndex--;
+                renderCinemaSpotlightSlide();
+            });
+            document.getElementById('btnCinemaNext').addEventListener('click', () => {
+                state.cinemaIndex++;
+                renderCinemaSpotlightSlide();
+            });
+            document.getElementById('btnCinemaPause').addEventListener('click', () => {
+                state.cinemaPlaying = !state.cinemaPlaying;
+                document.getElementById('cinemaPauseIcon').className = state.cinemaPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                document.getElementById('cinemaPauseLabel').textContent = state.cinemaPlaying ? 'Авто солигдолт (6с)' : 'Түр зогссон';
+            });
+
+            // Interactive Photo Stage: HUD Resize Buttons, Mouse Wheel Zoom, Corner Drag Resize & Freeform Drag
+            const photoStage = document.getElementById('photoNodesStage');
+
+            let wheelPersistTimers = new Map();
+            photoStage.addEventListener('wheel', (e) => {
+                const nodeEl = e.target.closest('.stage-photo-node');
+                if (!nodeEl) return;
+                e.preventDefault();
+                const id = nodeEl.dataset.memoryId;
+                const entry = state.stageEntries.find(en => en.id === id);
+                if (!entry) return;
+
+                const currentScale = getEffectiveItem(entry.item).customScale;
+                const step = e.deltaY < 0 ? 0.11 : -0.11;
+                const nextScale = clamp(currentScale + step, 0.55, 2.6);
+                updateIndividualCardScale(id, nextScale, false);
+
+                if (wheelPersistTimers.has(id)) clearTimeout(wheelPersistTimers.get(id));
+                wheelPersistTimers.set(id, setTimeout(() => {
+                    updateIndividualCardScale(id, nextScale, true);
+                }, 450));
+            }, { passive: false });
+
+            photoStage.addEventListener('pointerdown', (e) => {
+                // 1. Check HUD step/preset/spotlight buttons first
+                const stepBtn = e.target.closest('.btn-card-step');
+                if (stepBtn) {
+                    e.stopPropagation();
+                    const id = stepBtn.dataset.targetId;
+                    const step = Number(stepBtn.dataset.resizeStep || 0);
+                    const entry = state.stageEntries.find(en => en.id === id);
+                    if (entry) {
+                        const curr = getEffectiveItem(entry.item).customScale;
+                        updateIndividualCardScale(id, curr + step, true);
+                    }
+                    return;
+                }
+
+                const presetBtn = e.target.closest('.btn-card-preset');
+                if (presetBtn) {
+                    e.stopPropagation();
+                    const id = presetBtn.dataset.targetId;
+                    const targetScale = Number(presetBtn.dataset.presetScale || 1);
+                    updateIndividualCardScale(id, targetScale, true);
+                    return;
+                }
+
+                const spotBtn = e.target.closest('.btn-card-spotlight');
+                if (spotBtn) {
+                    e.stopPropagation();
+                    openGalaLightbox(spotBtn.dataset.openId);
+                    return;
+                }
+
+                // 2. Corner Drag-to-Resize Handle (`↘`)
+                const resizeHandle = e.target.closest('.corner-resize-handle');
+                if (resizeHandle) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const id = resizeHandle.dataset.dragResizeId;
+                    const entry = state.stageEntries.find(en => en.id === id);
+                    if (!entry) return;
+
+                    entry.el.classList.add('is-interacting');
+                    state.activeDragState = {
+                        mode: 'resize',
+                        id,
+                        entry,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        startScale: getEffectiveItem(entry.item).customScale
+                    };
+                    return;
+                }
+
+                // 3. Card Body Pointer Down (Freeform Move or Click to Open Lightbox)
+                const nodeEl = e.target.closest('.stage-photo-node');
+                if (!nodeEl) return;
+                const id = nodeEl.dataset.memoryId;
+                const entry = state.stageEntries.find(en => en.id === id);
+                if (!entry) return;
+
+                if (state.stageMode === 'freeform') {
+                    e.preventDefault();
+                    entry.el.classList.add('is-interacting');
+                    state.activeDragState = {
+                        mode: 'move',
+                        id,
+                        entry,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        origXNorm: entry.freePos.xNorm,
+                        origYNorm: entry.freePos.yNorm,
+                        moved: false
+                    };
+                } else {
+                    state.activeDragState = {
+                        mode: 'click-only',
+                        id,
+                        entry,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        moved: false
+                    };
+                }
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                const drag = state.activeDragState;
+                if (!drag) return;
+
+                const dx = e.clientX - drag.startX;
+                const dy = e.clientY - drag.startY;
+                if (Math.hypot(dx, dy) > 5) drag.moved = true;
+
+                if (drag.mode === 'resize') {
+                    const scaleDelta = (dx + dy) / 165;
+                    const nextScale = clamp(drag.startScale + scaleDelta, 0.55, 2.6);
+                    updateIndividualCardScale(drag.id, nextScale, false);
+                } else if (drag.mode === 'move') {
+                    const vw = Math.max(1, window.innerWidth);
+                    const vh = Math.max(1, window.innerHeight);
+                    drag.entry.freePos.xNorm = clamp(drag.origXNorm + dx / vw, -0.46, 0.46);
+                    drag.entry.freePos.yNorm = clamp(drag.origYNorm + dy / vh, -0.42, 0.43);
+                    positionStageNodes(performance.now() / 1000);
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                const drag = state.activeDragState;
+                if (!drag) return;
+                drag.entry.el.classList.remove('is-interacting');
+
+                if (drag.mode === 'resize') {
+                    const finalScale = getEffectiveItem(drag.entry.item).customScale;
+                    updateIndividualCardScale(drag.id, finalScale, true);
+                } else if (!drag.moved) {
+                    openGalaLightbox(drag.id);
+                }
+                state.activeDragState = null;
+            });
+
+            // QR Pass & Giant QR Modal
+            document.getElementById('floatingQrPass').addEventListener('click', () => {
+                document.getElementById('giantQrModal').classList.remove('hidden');
+            });
+            document.getElementById('btnCloseGiantQr').addEventListener('click', () => {
+                document.getElementById('giantQrModal').classList.add('hidden');
+            });
+            document.getElementById('giantQrModal').addEventListener('click', (e) => {
+                if (e.target.id === 'giantQrModal') e.currentTarget.classList.add('hidden');
+            });
+
+            // Grand Gala Lightbox Modal & Host Frame/Size Live Editor
+            document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+                document.getElementById('galaLightboxModal').classList.add('hidden');
+            });
+            document.getElementById('galaLightboxModal').addEventListener('click', (e) => {
+                if (e.target.id === 'galaLightboxModal') e.currentTarget.classList.add('hidden');
+            });
+
+            const lightboxBody = document.getElementById('galaLightboxBody');
+            lightboxBody.addEventListener('click', (e) => {
+                const likeBtn = e.target.closest('.btn-like-memory');
+                if (likeBtn) {
+                    handleLikeMemory(likeBtn.dataset.likeId);
+                    return;
+                }
+                const delBtn = e.target.closest('.btn-mod-delete');
+                if (delBtn) {
+                    handleDeleteMemory(delBtn.dataset.deleteId);
+                    return;
+                }
+                const styleBtn = e.target.closest('.btn-modal-fstyle');
+                if (styleBtn) {
+                    const id = styleBtn.dataset.editId;
+                    const frameStyle = styleBtn.dataset.editStyle;
+                    updateIndividualCardStyle(id, { frameStyle });
+                    openGalaLightbox(id);
+                    return;
+                }
+                const scaleBtn = e.target.closest('.btn-modal-scale');
+                if (scaleBtn) {
+                    const id = scaleBtn.dataset.editId;
+                    const step = Number(scaleBtn.dataset.modalScaleStep || 0);
+                    const found = getActiveMemoriesList().find(m => m.id === id);
+                    if (found) {
+                        const next = clamp(found.customScale + step, 0.55, 2.6);
+                        updateIndividualCardScale(id, next, true);
+                        const readout = document.getElementById('modalScaleReadout');
+                        if (readout) readout.textContent = Math.round(next * 100) + '%';
+                    }
+                }
+            });
+
+            lightboxBody.addEventListener('change', (e) => {
+                const shapeSel = e.target.closest('.select-modal-shape');
+                if (shapeSel) {
+                    const id = shapeSel.dataset.editShapeId;
+                    updateIndividualCardStyle(id, { shape: shapeSel.value });
+                    openGalaLightbox(id);
+                }
+            });
+
+            // Organizer Album & Settings Drawer
+            document.getElementById('btnOpenAlbumModal').addEventListener('click', () => {
+                renderAlbumModalGrid(getActiveMemoriesList());
+                document.getElementById('albumDrawerModal').classList.remove('hidden');
+            });
+            document.getElementById('btnCloseAlbumModal').addEventListener('click', () => {
+                document.getElementById('albumDrawerModal').classList.add('hidden');
+            });
+            document.getElementById('albumDrawerModal').addEventListener('click', (e) => {
+                if (e.target.id === 'albumDrawerModal') e.currentTarget.classList.add('hidden');
+            });
+
+            document.getElementById('btnResetAllSizes').addEventListener('click', () => {
+                state.localScaleOverrides.clear();
+                DEMO_GALA_MEMORIES.forEach(m => { m.customScale = 1.0; });
+                setGlobalScale(100);
+                rebuildStageNodes();
+                showToast('📐 Бүх зургийн хэмжээ жигд 100% боллоо');
+            });
+
+            document.getElementById('btnToggleDemos').addEventListener('click', (e) => {
+                state.showDemos = !state.showDemos;
+                e.currentTarget.textContent = state.showDemos
+                    ? '🎭 Жишээ зургууд: ХАРАГДАЖ БАЙНА'
+                    : '🎭 Жишээ зургууд: НУУСАН';
+                rebuildStageNodes();
+            });
+
+            document.getElementById('chkModeration').addEventListener('change', (e) => {
+                state.moderationMode = e.target.checked;
+                renderAlbumModalGrid(getActiveMemoriesList());
+            });
+
+            document.getElementById('btnApplyQrUrl').addEventListener('click', () => {
+                state.customQrBaseUrl = document.getElementById('inputCustomQrUrl').value.trim();
+                updateAllQrCodes();
+                showToast('🔗 QR веб хаяг амжилттай шинэчлэгдлээ');
+            });
+
+            document.getElementById('albumGridContainer').addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-delete-id]');
+                if (delBtn) {
+                    handleDeleteMemory(delBtn.dataset.deleteId);
+                    return;
+                }
+                const stepBtn = e.target.closest('[data-album-step]');
+                if (stepBtn) {
+                    const id = stepBtn.dataset.targetId;
+                    const step = Number(stepBtn.dataset.albumStep || 0);
+                    const found = getActiveMemoriesList().find(m => m.id === id);
+                    if (found) {
+                        updateIndividualCardScale(id, found.customScale + step, true);
+                        renderAlbumModalGrid(getActiveMemoriesList());
+                    }
+                    return;
+                }
+                const openTile = e.target.closest('[data-album-open]');
+                if (openTile) {
+                    document.getElementById('albumDrawerModal').classList.add('hidden');
+                    openGalaLightbox(openTile.dataset.albumOpen);
+                }
+            });
+
+            // =================================================================
+            // GUEST MOBILE QR & INTERACTIVE FRAME STUDIO LISTENERS
+            // =================================================================
+            const tabStudio = document.getElementById('mobTabStudio');
+            const tabFeed = document.getElementById('mobTabFeed');
+            const panelStudio = document.getElementById('mobStudioPanel');
+            const panelFeed = document.getElementById('mobFeedPanel');
+
+            function switchMobileTab(tab) {
+                if (tab === 'studio') {
+                    panelStudio.classList.remove('hidden');
+                    panelFeed.classList.add('hidden');
+                    tabStudio.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm gala-btn-crimson flex items-center justify-center gap-2';
+                    tabFeed.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-sky-100/80 hover:text-white transition flex items-center justify-center gap-2';
+                } else {
+                    panelStudio.classList.add('hidden');
+                    panelFeed.classList.remove('hidden');
+                    tabFeed.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm gala-btn-sapphire flex items-center justify-center gap-2';
+                    tabStudio.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-sky-100/80 hover:text-white transition flex items-center justify-center gap-2';
+                    renderMobileFriendsFeed(getActiveMemoriesList());
+                }
+            }
+
+            tabStudio.addEventListener('click', () => switchMobileTab('studio'));
+            tabFeed.addEventListener('click', () => switchMobileTab('feed'));
+
+            document.getElementById('mobGalleryList').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-feed-open]');
+                if (card) openGalaLightbox(card.dataset.feedOpen);
+            });
+
+            // Photo Upload & Preset Scene Picker
+            const photoInput = document.getElementById('kidPhotoInput');
+            document.getElementById('kidPhotoDropzone').addEventListener('click', () => photoInput.click());
+            document.getElementById('btnChangeKidPhoto').addEventListener('click', () => photoInput.click());
+
+            photoInput.addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    document.getElementById('photoCompressBadge').textContent = 'Шахаж байна...';
+                    const { dataUrl } = await compressKidPhoto(file);
+                    state.formPhotoUrl = dataUrl;
+                    document.getElementById('kidThumbImg').src = dataUrl;
+                    document.getElementById('kidPhotoMetaText').textContent = `${Math.round((dataUrl.length * 0.75) / 1024)} KB • Бэлэн`;
+                    document.getElementById('kidPhotoDropzone').classList.add('hidden');
+                    document.getElementById('kidSelectedPhotoBar').classList.remove('hidden');
+                    document.getElementById('photoCompressBadge').textContent = 'Амжилттай орлоо ✨';
+                    updateLiveStudioPreview();
+                } catch (err) {
+                    showToast('Зураг уншихад алдаа гарлаа', 'error');
+                }
+            });
+
+            document.getElementById('presetSceneStrip').addEventListener('click', (e) => {
+                const btn = e.target.closest('.preset-scene-btn');
+                if (!btn) return;
+                const idx = Number(btn.dataset.presetIdx || 0);
+                const chosen = BUILTIN_HOLIDAY_SCENES[idx];
+                if (!chosen) return;
+
+                state.formPhotoUrl = chosen.url;
+                document.querySelectorAll('.preset-scene-btn').forEach(b => b.classList.remove('ring-2', 'ring-amber-300', 'border-amber-300'));
+                btn.classList.add('ring-2', 'ring-amber-300', 'border-amber-300');
+                updateLiveStudioPreview();
+            });
+
+            // 6 Shapes Picker
+            document.getElementById('shapePickerGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('.shape-opt');
+                if (!btn) return;
+                state.formShape = btn.dataset.shape;
+                document.querySelectorAll('.shape-opt').forEach(b => {
+                    const active = b === btn;
+                    b.className = active
+                        ? 'shape-opt ring-2 ring-amber-300 bg-[#17479e] text-amber-200 font-extrabold py-2.5 px-3 rounded-xl border border-amber-300/70 flex items-center gap-2'
+                        : 'shape-opt bg-black/35 text-sky-100/85 font-bold py-2.5 px-3 rounded-xl border border-white/15 flex items-center gap-2';
+                });
+                updateLiveStudioPreview();
+            });
+
+            // 7 Luxury Frame Finishes Picker
+            document.getElementById('stylePickerGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('.fstyle-opt');
+                if (!btn) return;
+                state.formStyle = btn.dataset.fstyle;
+                document.querySelectorAll('.fstyle-opt').forEach(b => {
+                    b.classList.toggle('ring-2', b === btn);
+                    b.classList.toggle('ring-white', b === btn);
+                    b.classList.toggle('opacity-80', b !== btn);
+                });
+                updateLiveStudioPreview();
+            });
+
+            // 8 Corner Toppers Picker
+            document.getElementById('stickerPickerGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('.sticker-opt');
+                if (!btn) return;
+                state.formSticker = btn.dataset.sticker;
+                document.querySelectorAll('.sticker-opt').forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('ring-2', active);
+                    b.classList.toggle('ring-amber-300', active);
+                    b.classList.toggle('bg-[#e31f26]/80', active);
+                    b.classList.toggle('bg-black/35', !active);
+                    b.classList.toggle('opacity-80', !active);
+                });
+                updateLiveStudioPreview();
+            });
+
+            // 4 Card Sizes Picker
+            document.getElementById('guestSizePickerGrid').addEventListener('click', (e) => {
+                const btn = e.target.closest('.gsize-opt');
+                if (!btn) return;
+                state.formScale = Number(btn.dataset.scale || 1);
+                document.querySelectorAll('.gsize-opt').forEach(b => {
+                    const active = b === btn;
+                    b.className = active
+                        ? 'gsize-opt ring-2 ring-amber-300 bg-[#17479e] text-amber-200 font-extrabold py-2 px-2.5 rounded-xl border border-amber-300/70'
+                        : 'gsize-opt bg-black/35 text-sky-100/85 font-bold py-2 px-2.5 rounded-xl border border-white/15';
+                });
+                updateLiveStudioPreview();
+            });
+
+            // Live Text & Prompt Chips
+            document.getElementById('inputKidName').addEventListener('input', updateLiveStudioPreview);
+            document.getElementById('inputKidBranch').addEventListener('change', updateLiveStudioPreview);
+            document.getElementById('inputKidLetter').addEventListener('input', (e) => {
+                document.getElementById('letterCharCount').textContent = `${e.target.value.length} / 350`;
+                updateLiveStudioPreview();
+            });
+
+            document.getElementById('quickLetterPrompts').addEventListener('click', (e) => {
+                const chip = e.target.closest('.prompt-chip');
+                if (!chip) return;
+                const textarea = document.getElementById('inputKidLetter');
+                textarea.value = chip.textContent.trim();
+                document.getElementById('letterCharCount').textContent = `${textarea.value.length} / 350`;
+                updateLiveStudioPreview();
+            });
+
+            // Submit Framed Card & Letter to Big LED Screen
+            document.getElementById('mhzUploadForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const author = document.getElementById('inputKidName').value.trim();
+                if (!author) {
+                    showToast('Та өөрийн нэрээ бичнэ үү ✨', 'error');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('btnSendToGalaxy');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Том дэлгэц рүү илгээж байна...</span>`;
+
+                const payload = {
+                    author,
+                    branch: document.getElementById('inputKidBranch').value || 'Үндэсний МХЗ',
+                    letter: document.getElementById('inputKidLetter').value.trim(),
+                    shape: state.formShape,
+                    frameStyle: state.formStyle,
+                    sticker: state.formSticker,
+                    customScale: state.formScale,
+                    photoUrl: state.formPhotoUrl,
+                    likes: 1,
+                    isDemo: false,
+                    createdAt: Date.now()
+                };
+
+                let createdItem = null;
+                if (state.isCloudReady && state.user) {
+                    try {
+                        const colRef = collection(state.db, 'artifacts', appId, 'public', 'data', 'mhz_memories');
+                        const docRef = await addDoc(colRef, payload);
+                        createdItem = { id: docRef.id, ...payload };
+                    } catch (err) {
+                        console.warn("Cloud write fallback to local:", err);
+                    }
+                }
+
+                if (!createdItem) {
+                    createdItem = { id: 'local-' + Date.now(), ...payload };
+                    state.localUploadedMemories.unshift(createdItem);
+                    if (syncChannel) {
+                        syncChannel.postMessage({ type: 'NEW_LOCAL_MEMORY', memory: createdItem });
+                    }
+                }
+
+                rebuildStageNodes();
+
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.65 } });
+                }
+
+                document.getElementById('mobSuccessPreview').innerHTML = buildFramedCardHTML(createdItem, { includeStageHud: false });
+                document.getElementById('mhzUploadForm').classList.add('hidden');
+                document.getElementById('mobSuccessPanel').classList.remove('hidden');
+
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>🚀 Том Дэлгэц Рүү Илгээх ✨</span>`;
+            });
+
+            document.getElementById('btnUploadMore').addEventListener('click', () => {
+                document.getElementById('inputKidLetter').value = '';
+                document.getElementById('letterCharCount').textContent = '0 / 350';
+                document.getElementById('mobSuccessPanel').classList.add('hidden');
+                document.getElementById('mhzUploadForm').classList.remove('hidden');
+                updateLiveStudioPreview();
+            });
+
+            document.getElementById('btnSeeFriendsFeed').addEventListener('click', () => {
+                document.getElementById('mobSuccessPanel').classList.add('hidden');
+                document.getElementById('mhzUploadForm').classList.remove('hidden');
+                switchMobileTab('feed');
+            });
+
+            window.addEventListener('resize', () => {
+                syncCenterEmblemResponsiveScale();
+                if (state.viewMode === 'wall' && state.stageMode !== 'cinema') {
+                    positionStageNodes(performance.now() / 1000);
+                }
+            });
+        }
+
+        // =====================================================================
+        // 18. BOOTSTRAP APPLICATION ON WINDOW LOAD
+        // =====================================================================
+        function bootGalaApplication() {
+            initSnowAndBokehCanvas();
+            renderPresetSceneStrip();
+            updateAllQrCodes();
+            bindAllEventListeners();
+            applyAppViewMode();
+            updateLiveStudioPreview();
+            initFirebaseSync();
+            requestAnimationFrame(mainAnimationLoop);
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            bootGalaApplication();
+        } else {
+            window.addEventListener('DOMContentLoaded', bootGalaApplication);
+        }
+    </script>
+</body>
+<!-- МХЗ • Digital Memory Galaxy 2027 -->
+<!-- Vercel Production Ready: mkhz-shine-jil -->
+</html>
